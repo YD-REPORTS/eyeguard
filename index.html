@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Guard – הורדה</title>
+<meta name="description" content="Eye Guard: אפליקציה חינמית לאנדרואיד שחוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות ומונעת ביטול של ההגנה בלי סיסמה. לא אוספת שום מידע.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --brand:#1F5FA8; --brand-2:#174a84; --bg:#f4f7fb; --card:#ffffff; --text:#1b2430; --muted:#5b6778;
+  --line:#dde4ee; --warn-bg:#fff6e0; --warn-line:#f0d58a; --ok:#1a7f45; --chip:#e8f0fa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1520; --card:#18212f; --text:#e8edf4; --muted:#a3afc0; --line:#2a3546;
+    --warn-bg:#2d2715; --warn-line:#6b5a22; --ok:#4fc283; --chip:#1d2c42;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:17px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--brand);color:#fff;padding:40px 0 36px;text-align:center}
+.hero img{width:88px;height:88px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hero h1{margin:14px 0 6px;font-size:2.1rem;letter-spacing:.5px}
+.hero p{margin:0 auto 22px;max-width:520px;opacity:.95;font-size:1.1rem}
+.btn{display:inline-block;background:#fff;color:var(--brand);font-weight:700;font-size:1.15rem;
+  padding:14px 28px;border-radius:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.btn:active{transform:translateY(1px)}
+.small{font-size:.9rem;opacity:.9;margin-top:10px}
+section{margin:28px 0}
+h2{font-size:1.4rem;margin:0 0 12px;color:var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:#7fb0ea}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+ul{margin:0;padding-inline-start:20px}
+li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px 18px 16px 18px;padding-inline-start:58px;margin:0 0 12px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:16px;top:16px;width:34px;height:34px;
+  border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps h3{margin:2px 0 6px;font-size:1.12rem}
+.steps ol{margin:6px 0 0;padding-inline-start:20px}
+.en{white-space:nowrap;unicode-bidi:isolate}
+.k{unicode-bidi:isolate;background:var(--chip);border-radius:6px;padding:1px 7px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body{overflow-x:clip}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.96rem}
+.ok{color:var(--ok);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:24px 0 40px}
+code{direction:ltr;unicode-bidi:embed;background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="icon.svg" alt="">
+    <h1>Eye Guard</h1>
+    <p>אפליקציה חינמית לאנדרואיד ששומרת על הטלפון נקי. בלי פרסומות, בלי מנוי, ובלי לאסוף שום מידע.</p>
+    <a class="btn" href="EyeGuard-1.0.apk" download>⬇ הורדת Eye Guard</a>
+    <div class="small">גרסה <bdi>1.0</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה (לא לאייפון)</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="grid">
+    <div class="card">
+      <h2>מה היא עושה</h2>
+      <ul>
+        <li>חוסמת אתרים של עירום והימורים.</li>
+        <li>מגבילה זמן לאפליקציות שבוחרים (למשל 30 דקות ביום), או חוסמת אותן לגמרי.</li>
+        <li>אי אפשר לבטל את ההגנה או למחוק את האפליקציה בלי סיסמה.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>מה היא לא עושה</h2>
+      <ul>
+        <li>לא קוראת הודעות ולא שומרת היסטוריית גלישה.</li>
+        <li>לא יודעת איפה אתה.</li>
+        <li>לא שולחת שום מידע מהטלפון. הכול נשאר אצלך.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>התקנה, צעד אחר צעד</h2>
+  <p>לוקח בערך 5 דקות. האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>מורידים את הקובץ</h3>
+      לוחצים על <span class="k">הורדת Eye Guard</span> למעלה, מהטלפון עצמו.
+      <div class="note">אם הדפדפן שואל אם להוריד בכל זאת, לוחצים <span class="k">הורדה בכל זאת</span>.<br>
+      אפשר גם לשלוח את הקובץ בוואטסאפ ולפתוח אותו משם.</div>
+    </li>
+
+    <li>
+      <h3>מאשרים התקנה ממקור זה</h3>
+      פותחים את הקובץ שהורד. אם מופיעה הודעה על התקנה ממקור לא ידוע:
+      <ol>
+        <li>לוחצים <span class="k">הגדרות</span>.</li>
+        <li>מדליקים את <span class="k">אפשר ממקור זה</span>.</li>
+        <li>חוזרים אחורה.</li>
+      </ol>
+    </li>
+
+    <li>
+      <h3>אם Play Protect חוסם</h3>
+      Google חושדת בכל אפליקציה שמשתמשת ב"נגישות" ולא הגיעה מהחנות. זה לא אומר שיש בה בעיה.
+      <ol>
+        <li>קודם מנסים: בהודעה לוחצים <span class="k">פרטים נוספים</span>, ואז <span class="k">התקנה בכל זאת</span>.</li>
+        <li>אם אין כפתור כזה: פותחים את <b>חנות Google Play</b>, לוחצים על <b>התמונה שלכם</b> למעלה ← <span class="k">Play Protect</span> ← <b>גלגל השיניים ⚙️</b>.</li>
+        <li>מכבים את <span class="k">סריקת אפליקציות באמצעות Play Protect</span>.</li>
+        <li>חוזרים לקובץ ומתקינים.</li>
+      </ol>
+      <div class="note">⚠️ <b>אחרי ההתקנה חוזרים לשם ומדליקים את הסריקה בחזרה.</b></div>
+    </li>
+
+    <li>
+      <h3>פותחים את Eye Guard</h3>
+      קוראים את מסך הפתיחה, מסמנים <span class="k">אני בעל הטלפון (או ההורה), וקראתי ואני מסכים</span>, ולוחצים <span class="k">התחל</span>.
+    </li>
+
+    <li>
+      <h3>מפעילים את שומר הנגישות</h3>
+      לוחצים <span class="k">הפעל שומר נגישות</span>, בוחרים <b class="en">Eye Guard</b> ומדליקים.
+      <div class="note"><b>המתג אפור, או שכתוב "הגדרה מוגבלת"?</b> זו נעילה של אנדרואיד לאפליקציות שלא באו מהחנות:
+        <ol>
+          <li>מנסים פעם אחת להדליק, ונותנים לזה להיחסם.</li>
+          <li>פותחים <b>הגדרות</b> ← <b>אפליקציות</b> (בשיאומי: <b>יישומים</b>) ← <b class="en">Eye Guard</b>.</li>
+          <li>לוחצים על <b>שלוש הנקודות ⋮</b> למעלה (בשיאומי: גוללים <b>לתחתית הדף</b>) ← <span class="k">אפשר הגדרות מוגבלות</span>.</li>
+          <li>חוזרים ומדליקים את הנגישות.</li>
+        </ol>
+      </div>
+    </li>
+
+    <li>
+      <h3>מפעילים מנהל מכשיר</h3>
+      לוחצים <span class="k">הפעל מנהל מכשיר</span> ← <span class="k">הפעל</span>. ככה אי אפשר למחוק את האפליקציה בלי סיסמה.
+    </li>
+
+    <li>
+      <h3>שומרים שהאפליקציה תמשיך לעבוד ברקע</h3>
+      לוחצים על כל כפתור שמופיע במסך של Eye Guard:
+      <ul>
+        <li><span class="k">בטל חיסכון בסוללה</span> ← <b>אישור</b>.</li>
+        <li><span class="k">הפעלה אוטומטית ברקע</span> ← מדליקים ליד Eye Guard (מופיע בשיאומי, סמסונג, Oppo ועוד).</li>
+        <li><span class="k">הפעל מדידת זמן</span> ← בוחרים Eye Guard ומדליקים. צריך את זה בשביל הגבלות הזמן.</li>
+      </ul>
+    </li>
+
+    <li>
+      <h3>מדליקים את סינון הרשת</h3>
+      לוחצים <span class="k">העתק כתובת ופתח הגדרות</span>. בהגדרות מחפשים <b>DNS פרטי</b>, בוחרים <b>שם מארח</b>, מדביקים (לחיצה ארוכה ← הדבק) ושומרים.
+      <div class="note">הכתובת היא <code>family-filter-dns.cleanbrowsing.org</code>, של CleanBrowsing, שירות סינון חינמי.</div>
+    </li>
+
+    <li>
+      <h3>קובעים סיסמה</h3>
+      <b>מומלץ מאוד שמישהו אחר יקבע את הסיסמה וישמור אותה אצלו</b>: בן או בת זוג, הורה, או חבר.
+      <div class="note">⚠️ אין דרך לשחזר סיסמה שנשכחה, לכן כדאי לרשום אותה במקום בטוח.</div>
+    </li>
+  </ol>
+
+  <div class="card"><span class="ok">✓ זהו!</span> במסך של Eye Guard כל השורות צריכות להיות עם ✅.
+    השורות "בעל מכשיר" ו"נעילת DNS" מסומנות ⬜, וזה תקין: הן מתקדמות ודורשות מחשב.</div>
+</section>
+
+<section id="faq">
+  <h2>שאלות נפוצות</h2>
+  <details>
+    <summary>זה עולה כסף?</summary>
+    <p>לא. Eye Guard חינמית לגמרי, בלי פרסומות ובלי מנוי.</p>
+  </details>
+  <details>
+    <summary>יש גרסה לאייפון?</summary>
+    <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה.</p>
+  </details>
+  <details>
+    <summary>למה הטלפון מזהיר שהאפליקציה מסוכנת?</summary>
+    <p>כי היא לא נמצאת בחנות Google Play, והיא משתמשת ב"נגישות" כדי לזהות ולסגור אפליקציות ואתרים חסומים. Google מזהירה על כל אפליקציה כזו. Eye Guard לא שולחת שום מידע מהטלפון.</p>
+  </details>
+  <details>
+    <summary>אפשר לבטל הגבלה שקבעתי?</summary>
+    <p>אפשר להוסיף הגבלה ולהחמיר אותה בכל רגע. הגבלה שנעלת אי אפשר לבטל עד שהתקופה שלה נגמרת, גם לא עם סיסמה. ככה רגע של חולשה לא מבטל החלטה טובה.</p>
+  </details>
+  <details>
+    <summary>איך מסירים את האפליקציה?</summary>
+    <p>ב-Eye Guard מקישים את הסיסמה ולוחצים <b>שחרר את ההגנה לגמרי</b>. זה אפשרי רק כשאין הגבלה נעולה. אחרי זה מוחקים את האפליקציה כמו כל אפליקציה אחרת.</p>
+  </details>
+  <details>
+    <summary>מותר להתקין על טלפון של מישהו אחר?</summary>
+    <p>רק על טלפון שלך, של ילד שלך, או בהסכמה של בעל הטלפון.</p>
+  </details>
+  <details>
+    <summary>איך מעדכנים לגרסה חדשה?</summary>
+    <p>מורידים את הקובץ החדש מהעמוד הזה ומתקינים אותו מעל הקיים. כל ההגדרות נשמרות.</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  Eye Guard · חינם · לא אוספת מידע
+</footer>
+
+</body>
+</html>
