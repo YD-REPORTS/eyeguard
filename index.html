@@ -5,214 +5,426 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eye Guard – הורדה</title>
 <meta name="description" content="Eye Guard: אפליקציה חינמית לאנדרואיד שחוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות ומונעת ביטול של ההגנה בלי סיסמה. לא אוספת שום מידע.">
+<meta property="og:title" content="Eye Guard – הטלפון נקי, בלי מאמץ">
+<meta property="og:description" content="אפליקציה חינמית לאנדרואיד: חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא אוספת שום מידע.">
+<meta name="theme-color" content="#1F5FA8">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{
-  --brand:#1F5FA8; --brand-2:#174a84; --bg:#f4f7fb; --card:#ffffff; --text:#1b2430; --muted:#5b6778;
-  --line:#dde4ee; --warn-bg:#fff6e0; --warn-line:#f0d58a; --ok:#1a7f45; --chip:#e8f0fa;
+  --brand:#1F5FA8; --brand-d:#0e3a6e; --accent:#3fd0a0; --bg:#f4f7fb; --card:#ffffff; --text:#17202c; --muted:#5b6778;
+  --line:#dde4ee; --warn-bg:#fff6e0; --warn-line:#f0d58a; --ok:#14804a; --chip:#e8f0fa; --h2:#1F5FA8;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1520; --card:#18212f; --text:#e8edf4; --muted:#a3afc0; --line:#2a3546;
-    --warn-bg:#2d2715; --warn-line:#6b5a22; --ok:#4fc283; --chip:#1d2c42;
+    --bg:#0d131c; --card:#161f2c; --text:#e8edf4; --muted:#a3afc0; --line:#283447;
+    --warn-bg:#2b2514; --warn-line:#6b5a22; --ok:#4fc283; --chip:#1d2c42; --h2:#86b6ee;
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
+body{margin:0;background:var(--bg);color:var(--text);overflow-x:clip;
   font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:17px;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header.hero{background:var(--brand);color:#fff;padding:40px 0 36px;text-align:center}
-.hero img{width:88px;height:88px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.hero h1{margin:14px 0 6px;font-size:2.1rem;letter-spacing:.5px}
-.hero p{margin:0 auto 22px;max-width:520px;opacity:.95;font-size:1.1rem}
-.btn{display:inline-block;background:#fff;color:var(--brand);font-weight:700;font-size:1.15rem;
-  padding:14px 28px;border-radius:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.narrow{max-width:760px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(14,58,110,.92);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;align-items:center;gap:18px;font-size:.95rem}
+.top nav a.link{text-decoration:none;opacity:.85}
+.top nav a.link:hover{opacity:1}
+@media (max-width:640px){.top nav a.link{display:none}}
+.pill{background:#fff;color:var(--brand-d);font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px;font-size:.92rem}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#3b82d0 0,transparent 60%),linear-gradient(160deg,var(--brand) 0%,var(--brand-d) 100%);
+  color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;gap:36px;align-items:center;grid-template-columns:1fr}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:.9rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.3rem);line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:1.15rem;opacity:.95;margin:0 0 26px;max-width:540px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;padding:15px 26px;border-radius:14px;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-main{background:#fff;color:var(--brand-d);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:700;font-size:1rem;padding:13px 20px}
 .btn:active{transform:translateY(1px)}
-.small{font-size:.9rem;opacity:.9;margin-top:10px}
-section{margin:28px 0}
-h2{font-size:1.4rem;margin:0 0 12px;color:var(--brand)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:#7fb0ea}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.grid{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:620px){.grid{grid-template-columns:1fr 1fr}}
-ul{margin:0;padding-inline-start:20px}
+.btn svg{width:22px;height:22px;flex:none}
+.meta{font-size:.9rem;opacity:.85;margin-top:14px}
+
+/* phone mockup */
+.phone{justify-self:center;width:270px;border-radius:38px;background:#0b1220;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2b3a52;transform:rotate(-3deg)}
+.screen{background:#f7f9fc;color:#1b2430;border-radius:28px;overflow:hidden;font-size:13.5px;line-height:1.5}
+.bar{background:#1F5FA8;color:#fff;padding:20px 16px 12px;font-weight:700;font-size:15px}
+.rows{padding:12px 14px 16px}
+.row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.row b{font-weight:600}
+.dot{width:20px;height:20px;border-radius:50%;background:#14804a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.limit{background:#eef5ff;border:1px dashed #9bbbe6;border-radius:12px;padding:9px 11px;margin-top:4px}
+.limit small{display:block;color:#5b6778}
+.meter{height:7px;background:#dbe6f5;border-radius:9px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:70%;background:#1F5FA8;border-radius:9px}
+
+/* trust strip */
+.trust{margin-top:-28px;position:relative}
+.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust div.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;font-weight:700;box-shadow:0 6px 18px rgba(15,40,80,.08);font-size:.98rem}
+.trust div.t span{display:block;font-size:1.5rem;line-height:1.2;margin-bottom:2px}
+@media (max-width:420px){.trust div.t{font-size:.85rem;padding:12px 6px}}
+
+section{padding:44px 0 8px}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 8px;color:var(--h2);letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 22px}
+
+/* features */
+.feats{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.feats{grid-template-columns:1fr 1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feat .ic{width:46px;height:46px;border-radius:13px;background:var(--chip);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.feat .ic svg{width:26px;height:26px;stroke:var(--h2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 4px;font-size:1.15rem}
+.feat p{margin:0;color:var(--muted)}
+
+/* how */
+.how{display:grid;gap:14px;grid-template-columns:1fr;counter-reset:h}
+@media (min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{counter-increment:h;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.how div::before{content:counter(h);display:flex;width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.how h3{margin:0 0 4px;font-size:1.1rem}
+.how p{margin:0;color:var(--muted)}
+
+/* privacy */
+.privacy{background:linear-gradient(160deg,#10243f,#0b1626);color:#e8edf4;border-radius:22px;padding:28px 24px;display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:760px){.privacy{grid-template-columns:.9fr 1.1fr;align-items:center}}
+.privacy h2{color:#fff}
+.privacy p{color:#b9c5d6;margin:0}
+.privacy ul{list-style:none;margin:0;padding:0}
+.privacy li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.privacy li:last-child{border:0}
+.privacy li::before{content:"✕";color:#ff8a8a;font-weight:800;flex:none}
+
+/* install steps */
+ul,ol{margin:0;padding-inline-start:20px}
 li{margin:4px 0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:16px 18px 16px 18px;padding-inline-start:58px;margin:0 0 12px}
-.steps>li::before{content:counter(s);position:absolute;inset-inline-start:16px;top:16px;width:34px;height:34px;
+  border-radius:16px;padding:16px 18px;padding-inline-start:58px;margin:0 0 12px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:16px;top:16px;width:32px;height:32px;
   border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-.steps h3{margin:2px 0 6px;font-size:1.12rem}
-.steps ol{margin:6px 0 0;padding-inline-start:20px}
+.steps h3{margin:2px 0 6px;font-size:1.1rem}
+.steps ol{margin:6px 0 0}
 .en{white-space:nowrap;unicode-bidi:isolate}
 .k{unicode-bidi:isolate;background:var(--chip);border-radius:6px;padding:1px 7px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-body{overflow-x:clip}
 .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.96rem}
-.ok{color:var(--ok);font-weight:700}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
-summary{cursor:pointer;font-weight:700}
-details p{margin:8px 0 0}
-footer{color:var(--muted);text-align:center;font-size:.9rem;padding:24px 0 40px}
-code{direction:ltr;unicode-bidi:embed;background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em}
+.done{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.ok{color:var(--ok);font-weight:800}
+code{direction:ltr;unicode-bidi:isolate;background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.88em;word-break:break-all}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--h2)}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;color:var(--muted)}
+
+/* final cta */
+.final{margin:48px 0 0;background:linear-gradient(160deg,var(--brand),var(--brand-d));color:#fff;padding:40px 0;text-align:center}
+.final h2{color:#fff}
+.final p{opacity:.9;margin:0 0 20px}
+.final .ctas{justify-content:center}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#17202c;color:#fff;padding:11px 20px;border-radius:12px;
+  transition:transform .25s;z-index:20;font-size:.95rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.svg" alt=""> Eye Guard</a>
+    <nav>
+      <a class="link" href="#features">מה היא עושה</a>
+      <a class="link" href="#install">התקנה</a>
+      <a class="link" href="#faq">שאלות</a>
+      <a class="pill" href="EyeGuard-1.0.apk" download>הורדה</a>
+    </nav>
+  </div>
+</div>
+
 <header class="hero">
   <div class="wrap">
-    <img src="icon.svg" alt="">
-    <h1>Eye Guard</h1>
-    <p>אפליקציה חינמית לאנדרואיד ששומרת על הטלפון נקי. בלי פרסומות, בלי מנוי, ובלי לאסוף שום מידע.</p>
-    <a class="btn" href="EyeGuard-1.0.apk" download>⬇ הורדת Eye Guard</a>
-    <div class="small">גרסה <bdi>1.0</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה (לא לאייפון)</div>
+    <div>
+      <div class="badge">חינם · לאנדרואיד</div>
+      <h1>הטלפון נקי.<br><span>בלי מאמץ.</span></h1>
+      <p class="lead">Eye Guard חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא נותנת לבטל את ההגנה בלי סיסמה. בלי פרסומות, בלי מנוי, ובלי לאסוף שום מידע.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="EyeGuard-1.0.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+          הורדת Eye Guard
+        </a>
+        <button class="btn btn-ghost js-share" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          שתף עם חבר
+        </button>
+      </div>
+      <div class="meta">גרסה <bdi>1.0</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה (לא לאייפון)</div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar">מצב ההגנה</div>
+        <div class="rows">
+          <div class="row"><span class="dot">✓</span><b>סינון רשת: פעיל</b></div>
+          <div class="row"><span class="dot">✓</span><b>שומר נגישות: פעיל</b></div>
+          <div class="row"><span class="dot">✓</span><b>אי אפשר להסיר בלי סיסמה</b></div>
+          <div class="limit"><b>יוטיוב</b> · 30 דקות ביום
+            <small>נשארו 9 דקות היום</small>
+            <div class="meter"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<div class="trust">
+  <div class="wrap narrow">
+    <div class="t"><span>₪0</span>חינם לגמרי</div>
+    <div class="t"><span>🚫</span>בלי פרסומות</div>
+    <div class="t"><span>🔒</span>לא אוספת מידע</div>
+  </div>
+</div>
+
+<main>
+
+<section id="features">
+  <div class="wrap narrow">
+    <h2>מה היא עושה</h2>
+    <p class="sub">ארבעה דברים פשוטים, שעובדים ביחד.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+        <h3>חוסמת אתרים לא ראויים</h3>
+        <p>אתרי עירום והימורים נחסמים בכל הדפדפנים, גם בגלישה בסתר.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <h3>מגבילה זמן לאפליקציות</h3>
+        <p>בוחרים אפליקציה וקובעים כמה דקות ביום, או חוסמים אותה לגמרי.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>נעולה בסיסמה</h3>
+        <p>אי אפשר לכבות את ההגנה, לשנות הגדרות או למחוק את האפליקציה בלי סיסמה.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>שומרת עליך ברגעים קשים</h3>
+        <p>הגבלה שנעלת אי אפשר לבטל עד שהזמן שלה נגמר, גם לא עם הסיסמה. רגע של חולשה לא מבטל החלטה טובה.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
-  <div class="grid">
-    <div class="card">
-      <h2>מה היא עושה</h2>
-      <ul>
-        <li>חוסמת אתרים של עירום והימורים.</li>
-        <li>מגבילה זמן לאפליקציות שבוחרים (למשל 30 דקות ביום), או חוסמת אותן לגמרי.</li>
-        <li>אי אפשר לבטל את ההגנה או למחוק את האפליקציה בלי סיסמה.</li>
-      </ul>
+  <div class="wrap narrow">
+    <h2>איך זה עובד</h2>
+    <p class="sub">מתחילים תוך כמה דקות.</p>
+    <div class="how">
+      <div><h3>מורידים</h3><p>מורידים את הקובץ מהעמוד הזה, ישר לטלפון.</p></div>
+      <div><h3>מתקינים</h3><p>בערך 5 דקות, לפי ההוראות כאן למטה, צעד אחר צעד.</p></div>
+      <div><h3>נועלים</h3><p>מישהו שאתה סומך עליו קובע את הסיסמה ושומר אותה אצלו.</p></div>
     </div>
-    <div class="card">
-      <h2>מה היא לא עושה</h2>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="privacy">
+      <div>
+        <h2>הפרטיות שלך נשארת שלך</h2>
+        <p>Eye Guard עובדת רק בתוך הטלפון. אין לה שרת, אין לה חשבון, ואין לה לאן לשלוח מידע.</p>
+      </div>
       <ul>
-        <li>לא קוראת הודעות ולא שומרת היסטוריית גלישה.</li>
-        <li>לא יודעת איפה אתה.</li>
-        <li>לא שולחת שום מידע מהטלפון. הכול נשאר אצלך.</li>
+        <li>לא קוראת הודעות</li>
+        <li>לא שומרת היסטוריית גלישה</li>
+        <li>לא יודעת איפה אתה</li>
+        <li>לא שולחת שום מידע מהטלפון</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section id="install">
-  <h2>התקנה, צעד אחר צעד</h2>
-  <p>לוקח בערך 5 דקות. האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
+  <div class="wrap narrow">
+    <h2>התקנה, צעד אחר צעד</h2>
+    <p class="sub">האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
 
-  <ol class="steps">
-    <li>
-      <h3>מורידים את הקובץ</h3>
-      לוחצים על <span class="k">הורדת Eye Guard</span> למעלה, מהטלפון עצמו.
-      <div class="note">אם הדפדפן שואל אם להוריד בכל זאת, לוחצים <span class="k">הורדה בכל זאת</span>.<br>
-      אפשר גם לשלוח את הקובץ בוואטסאפ ולפתוח אותו משם.</div>
-    </li>
+    <ol class="steps">
+      <li>
+        <h3>מורידים את הקובץ</h3>
+        לוחצים על <span class="k">הורדת Eye Guard</span> מהטלפון עצמו.
+        <div class="note">אם הדפדפן שואל אם להוריד בכל זאת, לוחצים <span class="k">הורדה בכל זאת</span>.<br>
+        אפשר גם לשלוח את הקובץ בוואטסאפ ולפתוח אותו משם.</div>
+      </li>
 
-    <li>
-      <h3>מאשרים התקנה ממקור זה</h3>
-      פותחים את הקובץ שהורד. אם מופיעה הודעה על התקנה ממקור לא ידוע:
-      <ol>
-        <li>לוחצים <span class="k">הגדרות</span>.</li>
-        <li>מדליקים את <span class="k">אפשר ממקור זה</span>.</li>
-        <li>חוזרים אחורה.</li>
-      </ol>
-    </li>
-
-    <li>
-      <h3>אם Play Protect חוסם</h3>
-      Google חושדת בכל אפליקציה שמשתמשת ב"נגישות" ולא הגיעה מהחנות. זה לא אומר שיש בה בעיה.
-      <ol>
-        <li>קודם מנסים: בהודעה לוחצים <span class="k">פרטים נוספים</span>, ואז <span class="k">התקנה בכל זאת</span>.</li>
-        <li>אם אין כפתור כזה: פותחים את <b>חנות Google Play</b>, לוחצים על <b>התמונה שלכם</b> למעלה ← <span class="k">Play Protect</span> ← <b>גלגל השיניים ⚙️</b>.</li>
-        <li>מכבים את <span class="k">סריקת אפליקציות באמצעות Play Protect</span>.</li>
-        <li>חוזרים לקובץ ומתקינים.</li>
-      </ol>
-      <div class="note">⚠️ <b>אחרי ההתקנה חוזרים לשם ומדליקים את הסריקה בחזרה.</b></div>
-    </li>
-
-    <li>
-      <h3>פותחים את Eye Guard</h3>
-      קוראים את מסך הפתיחה, מסמנים <span class="k">אני בעל הטלפון (או ההורה), וקראתי ואני מסכים</span>, ולוחצים <span class="k">התחל</span>.
-    </li>
-
-    <li>
-      <h3>מפעילים את שומר הנגישות</h3>
-      לוחצים <span class="k">הפעל שומר נגישות</span>, בוחרים <b class="en">Eye Guard</b> ומדליקים.
-      <div class="note"><b>המתג אפור, או שכתוב "הגדרה מוגבלת"?</b> זו נעילה של אנדרואיד לאפליקציות שלא באו מהחנות:
+      <li>
+        <h3>מאשרים התקנה ממקור זה</h3>
+        פותחים את הקובץ שהורד. אם מופיעה הודעה על התקנה ממקור לא ידוע:
         <ol>
-          <li>מנסים פעם אחת להדליק, ונותנים לזה להיחסם.</li>
-          <li>פותחים <b>הגדרות</b> ← <b>אפליקציות</b> (בשיאומי: <b>יישומים</b>) ← <b class="en">Eye Guard</b>.</li>
-          <li>לוחצים על <b>שלוש הנקודות ⋮</b> למעלה (בשיאומי: גוללים <b>לתחתית הדף</b>) ← <span class="k">אפשר הגדרות מוגבלות</span>.</li>
-          <li>חוזרים ומדליקים את הנגישות.</li>
+          <li>לוחצים <span class="k">הגדרות</span>.</li>
+          <li>מדליקים את <span class="k">אפשר ממקור זה</span>.</li>
+          <li>חוזרים אחורה.</li>
         </ol>
-      </div>
-    </li>
+      </li>
 
-    <li>
-      <h3>מפעילים מנהל מכשיר</h3>
-      לוחצים <span class="k">הפעל מנהל מכשיר</span> ← <span class="k">הפעל</span>. ככה אי אפשר למחוק את האפליקציה בלי סיסמה.
-    </li>
+      <li>
+        <h3>אם Play Protect חוסם</h3>
+        Google חושדת בכל אפליקציה שמשתמשת ב"נגישות" ולא הגיעה מהחנות. זה לא אומר שיש בה בעיה.
+        <ol>
+          <li>קודם מנסים: בהודעה לוחצים <span class="k">פרטים נוספים</span>, ואז <span class="k">התקנה בכל זאת</span>.</li>
+          <li>אם אין כפתור כזה: פותחים את <b>חנות Google Play</b>, לוחצים על <b>התמונה שלכם</b> למעלה ← <span class="k">Play Protect</span> ← <b>גלגל השיניים ⚙️</b>.</li>
+          <li>מכבים את <span class="k">סריקת אפליקציות באמצעות Play Protect</span>.</li>
+          <li>חוזרים לקובץ ומתקינים.</li>
+        </ol>
+        <div class="note">⚠️ <b>אחרי ההתקנה חוזרים לשם ומדליקים את הסריקה בחזרה.</b></div>
+      </li>
 
-    <li>
-      <h3>שומרים שהאפליקציה תמשיך לעבוד ברקע</h3>
-      לוחצים על כל כפתור שמופיע במסך של Eye Guard:
-      <ul>
-        <li><span class="k">בטל חיסכון בסוללה</span> ← <b>אישור</b>.</li>
-        <li><span class="k">הפעלה אוטומטית ברקע</span> ← מדליקים ליד Eye Guard (מופיע בשיאומי, סמסונג, Oppo ועוד).</li>
-        <li><span class="k">הפעל מדידת זמן</span> ← בוחרים Eye Guard ומדליקים. צריך את זה בשביל הגבלות הזמן.</li>
-      </ul>
-    </li>
+      <li>
+        <h3>פותחים את <span class="en">Eye Guard</span></h3>
+        קוראים את מסך הפתיחה, מסמנים <span class="k">אני בעל הטלפון (או ההורה), וקראתי ואני מסכים</span>, ולוחצים <span class="k">התחל</span>.
+      </li>
 
-    <li>
-      <h3>מדליקים את סינון הרשת</h3>
-      לוחצים <span class="k">העתק כתובת ופתח הגדרות</span>. בהגדרות מחפשים <b>DNS פרטי</b>, בוחרים <b>שם מארח</b>, מדביקים (לחיצה ארוכה ← הדבק) ושומרים.
-      <div class="note">הכתובת היא <code>family-filter-dns.cleanbrowsing.org</code>, של CleanBrowsing, שירות סינון חינמי.</div>
-    </li>
+      <li>
+        <h3>מפעילים את שומר הנגישות</h3>
+        לוחצים <span class="k">הפעל שומר נגישות</span>, בוחרים <b class="en">Eye Guard</b> ומדליקים.
+        <div class="note"><b>המתג אפור, או שכתוב "הגדרה מוגבלת"?</b> זו נעילה של אנדרואיד לאפליקציות שלא באו מהחנות:
+          <ol>
+            <li>מנסים פעם אחת להדליק, ונותנים לזה להיחסם.</li>
+            <li>פותחים <b>הגדרות</b> ← <b>אפליקציות</b> (בשיאומי: <b>יישומים</b>) ← <b class="en">Eye Guard</b>.</li>
+            <li>לוחצים על <b>שלוש הנקודות ⋮</b> למעלה (בשיאומי: גוללים <b>לתחתית הדף</b>) ← <span class="k">אפשר הגדרות מוגבלות</span>.</li>
+            <li>חוזרים ומדליקים את הנגישות.</li>
+          </ol>
+        </div>
+      </li>
 
-    <li>
-      <h3>קובעים סיסמה</h3>
-      <b>מומלץ מאוד שמישהו אחר יקבע את הסיסמה וישמור אותה אצלו</b>: בן או בת זוג, הורה, או חבר.
-      <div class="note">⚠️ אין דרך לשחזר סיסמה שנשכחה, לכן כדאי לרשום אותה במקום בטוח.</div>
-    </li>
-  </ol>
+      <li>
+        <h3>מפעילים מנהל מכשיר</h3>
+        לוחצים <span class="k">הפעל מנהל מכשיר</span> ← <span class="k">הפעל</span>. ככה אי אפשר למחוק את האפליקציה בלי סיסמה.
+      </li>
 
-  <div class="card"><span class="ok">✓ זהו!</span> במסך של Eye Guard כל השורות צריכות להיות עם ✅.
-    השורות "בעל מכשיר" ו"נעילת DNS" מסומנות ⬜, וזה תקין: הן מתקדמות ודורשות מחשב.</div>
+      <li>
+        <h3>שומרים שהאפליקציה תמשיך לעבוד ברקע</h3>
+        לוחצים על כל כפתור שמופיע במסך של <span class="en">Eye Guard</span>:
+        <ul>
+          <li><span class="k">בטל חיסכון בסוללה</span> ← <b>אישור</b>.</li>
+          <li><span class="k">הפעלה אוטומטית ברקע</span> ← מדליקים ליד <span class="en">Eye Guard</span> (מופיע בשיאומי, סמסונג, Oppo ועוד).</li>
+          <li><span class="k">הפעל מדידת זמן</span> ← בוחרים <span class="en">Eye Guard</span> ומדליקים. צריך את זה בשביל הגבלות הזמן.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>מדליקים את סינון הרשת</h3>
+        לוחצים <span class="k">העתק כתובת ופתח הגדרות</span>. בהגדרות מחפשים <b>DNS פרטי</b>, בוחרים <b>שם מארח</b>, מדביקים (לחיצה ארוכה ← הדבק) ושומרים.
+        <div class="note">הכתובת היא <code>family-filter-dns.cleanbrowsing.org</code>, של CleanBrowsing, שירות סינון חינמי.</div>
+      </li>
+
+      <li>
+        <h3>קובעים סיסמה</h3>
+        <b>מומלץ מאוד שמישהו אחר יקבע את הסיסמה וישמור אותה אצלו</b>: בן או בת זוג, הורה, או חבר.
+        <div class="note">⚠️ אין דרך לשחזר סיסמה שנשכחה, לכן כדאי לרשום אותה במקום בטוח.</div>
+      </li>
+    </ol>
+
+    <div class="done"><span class="ok">✓ זהו!</span> במסך של <span class="en">Eye Guard</span> כל השורות צריכות להיות עם ✅.
+      השורות "בעל מכשיר" ו"נעילת DNS" מסומנות ⬜, וזה תקין: הן מתקדמות ודורשות מחשב.</div>
+  </div>
 </section>
 
 <section id="faq">
-  <h2>שאלות נפוצות</h2>
-  <details>
-    <summary>זה עולה כסף?</summary>
-    <p>לא. Eye Guard חינמית לגמרי, בלי פרסומות ובלי מנוי.</p>
-  </details>
-  <details>
-    <summary>יש גרסה לאייפון?</summary>
-    <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה.</p>
-  </details>
-  <details>
-    <summary>למה הטלפון מזהיר שהאפליקציה מסוכנת?</summary>
-    <p>כי היא לא נמצאת בחנות Google Play, והיא משתמשת ב"נגישות" כדי לזהות ולסגור אפליקציות ואתרים חסומים. Google מזהירה על כל אפליקציה כזו. Eye Guard לא שולחת שום מידע מהטלפון.</p>
-  </details>
-  <details>
-    <summary>אפשר לבטל הגבלה שקבעתי?</summary>
-    <p>אפשר להוסיף הגבלה ולהחמיר אותה בכל רגע. הגבלה שנעלת אי אפשר לבטל עד שהתקופה שלה נגמרת, גם לא עם סיסמה. ככה רגע של חולשה לא מבטל החלטה טובה.</p>
-  </details>
-  <details>
-    <summary>איך מסירים את האפליקציה?</summary>
-    <p>ב-Eye Guard מקישים את הסיסמה ולוחצים <b>שחרר את ההגנה לגמרי</b>. זה אפשרי רק כשאין הגבלה נעולה. אחרי זה מוחקים את האפליקציה כמו כל אפליקציה אחרת.</p>
-  </details>
-  <details>
-    <summary>מותר להתקין על טלפון של מישהו אחר?</summary>
-    <p>רק על טלפון שלך, של ילד שלך, או בהסכמה של בעל הטלפון.</p>
-  </details>
-  <details>
-    <summary>איך מעדכנים לגרסה חדשה?</summary>
-    <p>מורידים את הקובץ החדש מהעמוד הזה ומתקינים אותו מעל הקיים. כל ההגדרות נשמרות.</p>
-  </details>
+  <div class="wrap narrow">
+    <h2>שאלות נפוצות</h2>
+    <details>
+      <summary>זה עולה כסף?</summary>
+      <p>לא. Eye Guard חינמית לגמרי, בלי פרסומות ובלי מנוי.</p>
+    </details>
+    <details>
+      <summary>יש גרסה לאייפון?</summary>
+      <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה.</p>
+    </details>
+    <details>
+      <summary>למה הטלפון מזהיר שהאפליקציה מסוכנת?</summary>
+      <p>כי היא לא נמצאת בחנות Google Play, והיא משתמשת ב"נגישות" כדי לזהות ולסגור אפליקציות ואתרים חסומים. Google מזהירה על כל אפליקציה כזו. Eye Guard לא שולחת שום מידע מהטלפון.</p>
+    </details>
+    <details>
+      <summary>אפשר לבטל הגבלה שקבעתי?</summary>
+      <p>אפשר להוסיף הגבלה ולהחמיר אותה בכל רגע. הגבלה שנעלת אי אפשר לבטל עד שהתקופה שלה נגמרת, גם לא עם סיסמה. ככה רגע של חולשה לא מבטל החלטה טובה.</p>
+    </details>
+    <details>
+      <summary>איך מסירים את האפליקציה?</summary>
+      <p>ב-Eye Guard מקישים את הסיסמה ולוחצים "שחרר את ההגנה לגמרי". זה אפשרי רק כשאין הגבלה נעולה. אחרי זה מוחקים את האפליקציה כמו כל אפליקציה אחרת.</p>
+    </details>
+    <details>
+      <summary>מותר להתקין על טלפון של מישהו אחר?</summary>
+      <p>רק על טלפון שלך, של ילד שלך, או בהסכמה של בעל הטלפון.</p>
+    </details>
+    <details>
+      <summary>איך מעדכנים לגרסה חדשה?</summary>
+      <p>מורידים את הקובץ החדש מהעמוד הזה ומתקינים אותו מעל הקיים. כל ההגדרות נשמרות.</p>
+    </details>
+  </div>
 </section>
 
 </main>
 
-<footer>
-  Eye Guard · חינם · לא אוספת מידע
-</footer>
+<div class="final">
+  <div class="wrap narrow">
+    <h2>מוכנים להתחיל?</h2>
+    <p>חינם, בלי הרשמה, ובלי לאסוף שום מידע.</p>
+    <div class="ctas">
+      <a class="btn btn-main" href="EyeGuard-1.0.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
+        הורדת Eye Guard
+      </a>
+      <button class="btn btn-ghost js-share" type="button">שתף עם חבר</button>
+    </div>
+  </div>
+</div>
 
+<footer>Eye Guard · חינם · לא אוספת מידע</footer>
+
+<div class="toast" id="toast">הקישור הועתק</div>
+
+<script>
+(function(){
+  var url = location.origin + location.pathname;
+  var text = "Eye Guard: אפליקציה חינמית ששומרת על הטלפון נקי. חוסמת אתרים לא ראויים ומגבילה זמן לאפליקציות, בלי לאסוף מידע.";
+  var toast = document.getElementById('toast');
+  function show(msg){ toast.textContent = msg; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 2200); }
+  document.querySelectorAll('.js-share').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (navigator.share) {
+        navigator.share({ title: 'Eye Guard', text: text, url: url }).catch(function(){});
+        return;
+      }
+      var full = text + "\n" + url;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(full).then(function(){ show('הקישור הועתק. אפשר להדביק בוואטסאפ'); },
+          function(){ location.href = 'https://wa.me/?text=' + encodeURIComponent(full); });
+      } else {
+        location.href = 'https://wa.me/?text=' + encodeURIComponent(full);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
