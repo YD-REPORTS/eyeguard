@@ -167,6 +167,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
     <nav>
       <a class="link" href="#features">מה היא עושה</a>
       <a class="link" href="#install">התקנה</a>
+      <a class="link" href="#iphone">אייפון</a>
       <a class="link" href="#faq">שאלות</a>
       <a class="pill" href="EyeGuard-1.2.apk" download>הורדה</a>
     </nav>
@@ -189,7 +190,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
           שתף עם חבר
         </button>
       </div>
-      <div class="meta">גרסה <bdi>1.2</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה (לא לאייפון)</div>
+      <div class="meta">גרסה <bdi>1.2</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="#iphone">יש לך אייפון?</a></div>
     </div>
 
     <div class="phone" aria-hidden="true">
@@ -389,6 +390,70 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   </div>
 </section>
 
+<section id="iphone">
+  <div class="wrap narrow">
+    <h2>יש לך אייפון?</h2>
+    <p class="sub">Eye Guard לא עובדת באייפון, אבל לאייפון יש כלי חינמי מובנה, <b>"זמן מסך"</b>, שעושה הרבה מאותו דבר.
+      כאן מוסבר איך להגדיר אותו, ואיך להקשות מאוד לעקוף אותו.</p>
+    <div class="note" style="margin:0 0 16px">שמות התפריטים יכולים להשתנות מעט לפי גרסת ה-iOS. בסוגריים מופיע השם באנגלית, למי שהטלפון שלו באנגלית.</div>
+
+    <ol class="steps">
+      <li>
+        <h3>מדליקים "זמן מסך"</h3>
+        <b>הגדרות</b> ← <span class="k">זמן מסך</span> <span class="en">(Screen Time)</span> ← מדליקים.
+        אם זה טלפון של ילד, בוחרים <b>"זה האייפון של הילד שלי"</b>.
+      </li>
+
+      <li>
+        <h3>קובעים סיסמת זמן מסך</h3>
+        באותו מסך: <span class="k">נעל הגדרות זמן מסך</span> <span class="en">(Lock Screen Time Settings)</span>, ובגרסאות ישנות <span class="k">השתמש בקוד זמן מסך</span>.
+        <div class="note">⚠️ <b>זה הצעד הכי חשוב.</b> הסיסמה צריכה להיות <b>שונה</b> מהקוד שפותח את הטלפון, ומישהו אחר צריך לקבוע אותה: הורה, בן או בת זוג, או חבר.</div>
+      </li>
+
+      <li>
+        <h3>חוסמים אתרים למבוגרים (כמו רמה 1)</h3>
+        <span class="k">זמן מסך</span> ← <span class="k">הגבלות תוכן ופרטיות</span> <span class="en">(Content &amp; Privacy Restrictions)</span> ← מדליקים ←
+        <span class="k">App Store, מדיה, רשת ומשחקים</span> ← <span class="k">תוכן רשת</span> <span class="en">(Web Content)</span> ← <span class="k">הגבל אתרים למבוגרים</span> <span class="en">(Limit Adult Websites)</span>.
+        <div class="note">רוצים יותר חזק? בוחרים <b>"אתרים מאושרים בלבד"</b> <span class="en">(Only Approved Websites)</span>, ואז נפתחים רק אתרים שהוספתם לרשימה.</div>
+      </li>
+
+      <li>
+        <h3>חוסמים אתרים מסוימים (הימורים, רשתות)</h3>
+        באותו מסך של <b>תוכן רשת</b>, תחת <span class="k">לעולם אל תאפשר</span> <span class="en">(Never Allow)</span>, לוחצים <b>הוסף אתר</b> ומקלידים כתובת, למשל <code style="word-break:normal;white-space:nowrap">instagram.com</code> או <code style="word-break:normal;white-space:nowrap">tiktok.com</code>, וכתובות של אתרי הימורים.
+      </li>
+
+      <li>
+        <h3>חוסמים אפליקציות (כמו רמה 3)</h3>
+        <span class="k">זמן מסך</span> ← <span class="k">מגבלות יישומים</span> <span class="en">(App Limits)</span> ← <b>הוסף מגבלה</b> ← בוחרים את האפליקציות (או את כל קטגוריית <b>"רשתות חברתיות"</b>) ← קובעים <b>דקה אחת</b> ביום ← מדליקים <span class="k">חסום בסוף המגבלה</span> <span class="en">(Block at End of Limit)</span>.
+        <div class="note">ככה אחרי דקה האפליקציה ננעלת, ורק מי שיודע את סיסמת זמן המסך יכול לתת עוד זמן.</div>
+      </li>
+    </ol>
+
+    <h3 style="margin:26px 0 10px;font-size:1.25rem;color:var(--h2)">איך מונעים עקיפה</h3>
+    <p style="margin:0 0 12px">ב<span class="k">הגדרות תוכן ופרטיות</span> גוללים למטה ל<b>"אפשר שינויים"</b> <span class="en">(Allow Changes)</span> ובוחרים <b>"אל תאפשר"</b> ב:</p>
+    <div class="levels">
+      <div class="lv"><div class="lv-n">🔑</div><div><h3>שינויי קוד גישה <span class="en">(Passcode Changes)</span></h3>
+        <p>כדי שאי אפשר יהיה לשנות את הקוד של הטלפון ולהשתלט עליו.</p></div></div>
+      <div class="lv"><div class="lv-n">👤</div><div><h3>שינויים בחשבון <span class="en">(Account Changes)</span></h3>
+        <p>כדי שאי אפשר יהיה להתנתק מה-Apple ID ולבטל ככה את זמן המסך.</p></div></div>
+      <div class="lv"><div class="lv-n">📲</div><div><h3>התקנה ומחיקה של אפליקציות</h3>
+        <p>ב<span class="k">רכישות ב-iTunes וב-App Store</span> בוחרים <b>"אל תאפשר"</b> ליד <b>מחיקת אפליקציות</b>, ואם רוצים גם ליד <b>התקנת אפליקציות</b>.
+          זה מונע התקנה של דפדפן אחר או של VPN שעוקפים את החסימה.</p></div></div>
+      <div class="lv"><div class="lv-n">📍</div><div><h3>"מצא את ה-iPhone שלי" דלוק</h3>
+        <p>ככה גם מי שמאפס את הטלפון לא יוכל להשתמש בו בלי הסיסמה של ה-Apple ID. את הסיסמה הזו הילד לא צריך לדעת.</p></div></div>
+    </div>
+
+    <div class="parent">
+      <h3>👨‍👩‍👧 שליטה מרחוק באייפון</h3>
+      <p>עם <b>"שיתוף משפחתי"</b> <span class="en">(Family Sharing)</span> ההורה מנהל את זמן המסך של הילד מהטלפון שלו: <b>הגדרות</b> ← <b>השם שלך</b> למעלה ← <b>משפחה</b> ← מוסיפים את הילד.
+        הילד מבקש עוד זמן, וההורה מאשר או דוחה מהטלפון שלו. צריך שגם להורה יהיה <b>אייפון, אייפד או מק</b>.</p>
+    </div>
+
+    <div class="note" style="margin-top:14px"><b>חשוב לדעת:</b> זמן מסך חוסם הרבה, אבל לא הכול. באייפון אי אפשר לחסום לפי מילים כמו ברמה 2 של Eye Guard,
+      ואין יוטיוב במצב מוגבל בכוח. אף הגנה לא מושלמת, אבל עם סיסמה שמישהו אחר שומר, ועם ההגדרות כאן, קשה מאוד לעקוף אותה.</div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap narrow">
     <h2>שאלות נפוצות</h2>
@@ -398,7 +463,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
     </details>
     <details>
       <summary>יש גרסה לאייפון?</summary>
-      <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה.</p>
+      <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה. לאייפון יש כלי חינמי מובנה, "זמן מסך". <a href="#iphone">כאן מוסבר איך להגדיר אותו</a>.</p>
     </details>
     <details>
       <summary>למה הטלפון מזהיר שהאפליקציה מסוכנת?</summary>
