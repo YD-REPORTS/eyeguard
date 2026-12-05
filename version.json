@@ -1,0 +1,11 @@
+{
+  "code": 10,
+  "name": "1.6",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-1.6.apk",
+  "notes": {
+    "he": "עדכונים מתוך האפליקציה: מעכשיו לוחצים \"עדכן עכשיו\" ולא צריך להוריד מהאתר.",
+    "en": "In-app updates: from now on just tap \"Update now\" instead of downloading from the site.",
+    "ru": "Обновления в приложении: теперь просто нажмите «Обновить сейчас», без загрузки с сайта.",
+    "ar": "التحديث من داخل التطبيق: من الآن اضغط \"حدّث الآن\" بدلًا من التنزيل من الموقع."
+  }
+}
