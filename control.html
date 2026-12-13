@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eye Guard - שליטה מרחוק</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--blue:#1f5fa8;--blue2:#e8f0fa;--bg:#f4f7fb;--card:#fff;--text:#1d2733;--muted:#5d6b7a;--red:#c0392b;--green:#1e8449;--warn:#fff4dd;--line:#dde4ec}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:16px;line-height:1.5}
+  header{background:#1d2733;color:#fff;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;flex:1}
+  header a,header button{color:#fff}
+  main{max-width:1400px;margin:0 auto;padding:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:20px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:8px}
+  .muted{color:var(--muted);font-size:14px}
+  .alert{background:var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;color:#7a4a00;font-size:15px}
+  .ok{color:var(--green)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:#eef2f6;color:var(--text);border-radius:9px;padding:7px 13px;cursor:pointer}
+  button:hover{background:#e2e8ef}
+  button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.main:hover{background:#174d8a}
+  button.danger{color:var(--red)}
+  button:disabled{opacity:.5;cursor:default}
+  .sec{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+  .sec h3{margin:0 0 6px;font-size:16px}
+  ul.list{list-style:none;margin:0;padding:0}
+  ul.list li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  ul.list li span.grow{flex:1}
+  ul.list li:last-child{border-bottom:0}
+  .pill{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:20px;padding:1px 10px;font-size:13px}
+  .pill.red{background:#fde8e6;color:var(--red)}
+  .pill.green{background:#e3f5ea;color:var(--green)}
+  input,select{font:inherit;padding:8px 10px;border:1px solid #c5d0dc;border-radius:8px;background:#fff}
+  .center{max-width:520px;margin:40px auto}
+  .bigcode{font-size:44px;letter-spacing:6px;font-weight:700;text-align:center;direction:ltr;margin:12px 0}
+  dialog{border:0;border-radius:14px;padding:22px 24px;min-width:360px;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(20,30,40,.45)}
+  dialog h3{margin-top:0}
+  dialog .row{justify-content:flex-start}
+  label.field{display:block;margin:8px 0}
+  label.field input,label.field select{width:100%;margin-top:4px}
+  .bar{height:12px;background:var(--blue);border-radius:6px;min-width:2px}
+  table.rep{width:100%;border-collapse:collapse;font-size:14px}
+  table.rep td{padding:3px 4px}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2733;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:9}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<header>
+  <h1>👁 Eye Guard - שליטה מרחוק</h1>
+  <span id="who" class="muted" style="color:#c9d4df"></span>
+  <button id="btnRefresh" hidden>🔄 רענן</button>
+  <button id="btnPair" hidden>➕ חבר טלפון</button>
+  <button id="btnLogout" hidden>🚪 נתק את המחשב הזה</button>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+
+<script>
+"use strict";
+const URL_ = "https://mzxbpuyiglllgzecdwrz.supabase.co";
+const KEY = "sb_publishable_Xr6-_nWGcR3zxkROMi163A_xItkSLnZ";
+const LEVELS = {1: "רמה 1: עירום", 2: "רמה 2: + הלבשה תחתונה, חיפוש בטוח ויוטיוב מוגבל", 3: "רמה 3: + רשתות חברתיות ויוטיוב"};
+const PROBLEMS = {guard: "השומר (נגישות) כובה", admin: "ההגנה מפני מחיקה כובתה", dns: "סינון הרשת כובה",
+  released: "ההגנה שוחררה עם הסיסמה", nopin: "אין סיסמה בטלפון, אז אפשר לשנות בו הכול. קבע סיסמה: \"🔑 קבע סיסמה\"."};
+const $ = s => document.querySelector(s);
+const app = $("#app");
+
+// ---------- עזר ----------
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 3500); }
+function ms(t) { return t ? new Date(t).getTime() : 0; }
+function hm(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+function when(t) {
+  const d = new Date(t), now = new Date();
+  const time = d.toLocaleTimeString("he-IL", {hour: "2-digit", minute: "2-digit"});
+  return d.toDateString() === now.toDateString() ? time : d.toLocaleDateString("he-IL", {day: "numeric", month: "numeric"}) + " " + time;
+}
+function ago(t) {
+  if (!t) return "עוד לא התחבר";
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 3) return "מחובר עכשיו";
+  if (m < 60) return `לפני ${m} דקות`;
+  const h = Math.round(m / 60);
+  return h < 48 ? `לפני ${h} שעות` : `לפני ${Math.round(h / 24)} ימים`;
+}
+function minutesToMidnight() { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); return Math.max(1, Math.round((e - n) / 60000)); }
+async function sha256hex(s) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function randHex(n) { return [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, "0")).join(""); }
+
+// ---------- חיבור לשרת ----------
+let session = JSON.parse(localStorage.getItem("eg_session") || "null");
+function saveSession(s) { session = s; if (s) localStorage.setItem("eg_session", JSON.stringify(s)); else localStorage.removeItem("eg_session"); }
+
+async function http(method, path, body, auth = true, retry = true) {
+  const h = {"apikey": KEY, "Content-Type": "application/json"};
+  if (auth && session) h["Authorization"] = "Bearer " + session.access_token;
+  const r = await fetch(URL_ + path, {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)});
+  if (r.status === 401 && auth && retry && session?.refresh_token) {
+    const ok = await refresh();
+    if (ok) return http(method, path, body, auth, false);
+  }
+  const text = await r.text();
+  if (!r.ok) {
+    let msg = text;
+    try { msg = JSON.parse(text).message || msg; } catch (e) {}
+    throw new Error(msg);
+  }
+  return text ? JSON.parse(text) : null;
+}
+async function refresh() {
+  try {
+    const r = await fetch(URL_ + "/auth/v1/token?grant_type=refresh_token", {method: "POST",
+      headers: {"apikey": KEY, "Content-Type": "application/json"}, body: JSON.stringify({refresh_token: session.refresh_token})});
+    if (!r.ok) return false;
+    const j = await r.json(); saveSession({...session, access_token: j.access_token, refresh_token: j.refresh_token}); return true;
+  } catch (e) { return false; }
+}
+const rpc = (name, args) => http("POST", "/rest/v1/rpc/" + name, args || {});
+
+function friendly(e) {
+  const m = String(e.message || e);
+  if (m.includes("bad code")) return "הקוד שגוי או שפג תוקפו. צור קוד חדש בטלפון.";
+  if (m.includes("same phone")) return "זה החשבון של אותו טלפון.";
+  if (m.includes("is child")) return "המכשיר הזה מחובר כטלפון מוגן, ולא יכול לשלוט.";
+  if (m.includes("has children")) return "למכשיר הזה כבר מחוברים טלפונים משלו.";
+  if (m.includes("not your child")) return "הטלפון הזה כבר לא מחובר אליך.";
+  if (m.includes("Failed to fetch") || m.includes("NetworkError")) return "אין חיבור לאינטרנט. נסה שוב.";
+  return "משהו השתבש: " + m.slice(0, 120);
+}
+
+// ---------- מסך חיבור ----------
+function showConnect() {
+  $("#btnRefresh").hidden = $("#btnPair").hidden = $("#btnLogout").hidden = true;
+  $("#who").textContent = "";
+  app.innerHTML = `
+  <div class="card center">
+    <h2>🖥 חיבור המחשב לטלפון שלך</h2>
+    <p>כך תוכל לשלוט מהמחשב בכל הטלפונים שמחוברים לטלפון שלך: רמה, הגבלות זמן, זמני שינה ושבת, סיסמה ופתיחה מרחוק.</p>
+    <ol>
+      <li>בטלפון שלך: פותחים את Eye Guard ← "👥 שליטה מרחוק בטלפונים אחרים".</li>
+      <li>לוחצים "🖥 חבר מחשב או הורה נוסף". מופיע קוד בן 8 ספרות.</li>
+      <li>מקלידים אותו כאן:</li>
+    </ol>
+    <label class="field">קוד מהטלפון<input id="code" inputmode="numeric" maxlength="8" class="ltr" autocomplete="off" placeholder="12345678"></label>
+    <label class="field">שם למחשב הזה (כדי לזהות אותו בטלפון)<input id="dname" maxlength="40" value="מחשב"></label>
+    <div class="row"><button class="main" id="go">התחבר</button></div>
+    <p class="muted">חשוב: חבר רק מחשב שלך. מי שיושב במחשב המחובר יכול לשנות את ההגדרות של הטלפונים.</p>
+  </div>`;
+  $("#go").onclick = async () => {
+    const code = $("#code").value.replace(/\D/g, "");
+    if (code.length !== 8) return toast("הקוד צריך להיות 8 ספרות");
+    $("#go").disabled = true;
+    try {
+      const j = await http("POST", "/auth/v1/signup", {}, false);
+      saveSession({access_token: j.access_token, refresh_token: j.refresh_token});
+      await rpc("claim_device_code", {p_code: code, p_name: $("#dname").value.trim() || "מחשב"});
+      toast("✅ המחשב מחובר");
+      load();
+    } catch (e) { saveSession(null); toast(friendly(e)); $("#go").disabled = false; }
+  };
+}
+
+// ---------- רשימת הטלפונים ----------
+let kids = [];
+let busy = false;
+async function load(quiet) {
+  if (!session) return showConnect();
+  $("#btnRefresh").hidden = $("#btnPair").hidden = $("#btnLogout").hidden = false;
+  if (!quiet) app.innerHTML = `<p class="muted">טוען...</p>`;
+  try {
+    const cols = "child_id,name,base_level,gambling,drop_level,drop_until,last_seen,app_version,problem,problem_at,limits," +
+      "schedules,requests,new_apps,approve_new,pin,unlock_until,apps,report";
+    kids = await http("GET", "/rest/v1/children?select=" + cols + "&order=name");
+    if (!kids.length) {
+      // מחשב שההורה ניתק מהטלפון שלו כבר לא שייך לאף משפחה (family_id = הוא עצמו)
+      const fid = await rpc("family_id");
+      const sub = JSON.parse(atob(session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub;
+      if (fid === sub) { saveSession(null); showConnect(); return toast("המחשב נותק מהטלפון. אפשר לחבר שוב עם קוד חדש."); }
+    }
+    render();
+  } catch (e) {
+    if (String(e.message).includes("JWT") || String(e.message).includes("401")) { saveSession(null); return showConnect(); }
+    app.innerHTML = `<div class="alert">${esc(friendly(e))}</div><button onclick="load()">נסה שוב</button>`;
+  }
+}
+
+function problems(k) {
+  const list = (k.problem || "").split(",").map(s => s.trim()).filter(Boolean).map(c => PROBLEMS[c] || c);
+  const seen = ms(k.last_seen);
+  if (seen && Date.now() - seen > 12 * 3600e3) list.push(`הטלפון לא התחבר כבר ${Math.round((Date.now() - seen) / 3600e3)} שעות (כבוי, בלי אינטרנט, או שהאפליקציה נמחקה)`);
+  return list;
+}
+
+function render() {
+  if (!kids.length) {
+    app.innerHTML = `<div class="card center"><h2>עוד אין טלפונים מחוברים</h2>
+      <p>לוחצים "➕ חבר טלפון" למעלה, ובטלפון שרוצים לשמור עליו לוחצים "🔗 חבר..." ומקלידים את הקוד.</p></div>`;
+    return;
+  }
+  app.innerHTML = `<div class="grid">${kids.map(card).join("")}</div>`;
+  app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id, b.dataset.arg));
+}
+
+function card(k) {
+  const id = esc(k.child_id), now = Date.now();
+  const dropUntil = ms(k.drop_until), dropActive = dropUntil > now && k.drop_level < k.base_level;
+  const unlockUntil = ms(k.unlock_until), unlocked = unlockUntil > now + 30000;
+  const probs = problems(k);
+  const b = (act, label, cls = "", arg = "") => `<button class="${cls}" data-act="${act}" data-id="${id}" data-arg="${esc(arg)}">${label}</button>`;
+  let h = `<div class="card">
+    <h2>${esc(k.name || "ללא שם")} <span class="pill ${ago(ms(k.last_seen)) === "מחובר עכשיו" ? "green" : ""}">${ago(ms(k.last_seen))}</span></h2>
+    <div class="muted">🛡 ${esc(LEVELS[k.base_level])}${k.app_version ? ` · גרסה <span class="ltr">${esc(k.app_version)}</span>` : ""}</div>
+    <div>${k.gambling ? "✅ הימורים: חסומים" : "⬜ הימורים: לא חסומים"}</div>`;
+  if (dropActive) h += `<div>⏳ הורדה זמנית ל${esc(LEVELS[k.drop_level].split(":")[0])} עד ${when(dropUntil)}</div>`;
+  h += `<div>${k.pin ? "🔑 יש סיסמה שקבעת מרחוק" : "🔑 לא נקבעה סיסמה מרחוק"}</div>`;
+  if (unlocked) h += `<div><b>🔓 ההגדרות אצלו פתוחות עד ${when(unlockUntil)}</b></div>`;
+  probs.forEach(p => h += `<div class="alert">⚠️ ${esc(p)}</div>`);
+
+  // סיסמה ופתיחה
+  h += `<div class="row">${b("pin", k.pin ? "🔑 שנה סיסמה" : "🔑 קבע סיסמה", "main")}
+    ${unlocked ? b("lock", "🔒 נעל עכשיו", "main") : b("unlock", "🔓 פתח את ההגדרות אצלו", "main")}</div>`;
+  // רמה
+  h += `<div class="sec"><h3>🛡 רמת סינון</h3><div class="row">
+    ${[1, 2, 3].map(l => b("level", (l === k.base_level ? "● " : "") + "רמה " + l, l === k.base_level ? "main" : "", l)).join("")}
+    ${k.base_level > 1 ? b("drop", "⬇ הורד לזמן מוגבל") : ""}
+    ${dropActive ? b("undrop", "בטל את ההורדה הזמנית") : ""}
+    ${b("gambling", k.gambling ? "הפסק לחסום הימורים" : "✅ חסום הימורים", k.gambling ? "danger" : "")}</div></div>`;
+  // בקשות
+  const reqs = k.requests || [];
+  if (reqs.length) h += `<div class="sec"><h3>🙋 בקשות (${reqs.length})</h3><ul class="list">${reqs.map(r =>
+    `<li><span class="grow">${esc(r.l || r.p)} <span class="muted">${r.t ? when(r.t) : ""}</span></span>${b("answer", "ענה", "main", r.p)}</li>`).join("")}</ul></div>`;
+  // אפליקציות חדשות
+  const na = k.new_apps || [];
+  if (na.length) h += `<div class="sec"><h3>🆕 אפליקציות חדשות (${na.length})</h3><ul class="list">${na.map(a =>
+    `<li><span class="grow">${esc(a.l || a.p)} <span class="muted">${a.t ? when(a.t) : ""}</span></span>
+      ${b("ack", "✅ אשר", "", a.p)}${b("limitapp", "⏱ הגבל", "", a.p)}${b("blockapp", "⛔ חסום", "danger", a.p)}</li>`).join("")}</ul></div>`;
+  h += `<div class="row" style="margin-top:6px"><label><input type="checkbox" data-act="approvenew" data-id="${id}" ${k.approve_new ? "checked" : ""}>
+    חסום אפליקציות חדשות עד שאאשר</label></div>`;
+  // הגבלות זמן
+  const lim = k.limits || [];
+  h += `<div class="sec"><h3>⏱ הגבלות זמן לאפליקציות</h3>${lim.length ? `<ul class="list">${lim.map(l =>
+    `<li><span class="grow">${esc(l.l || l.p)}: ${l.m === 0 ? "<b>חסימה מלאה</b>" : l.m + " דקות ביום"}</span>${b("dellimit", "הסר", "danger", l.p)}</li>`).join("")}</ul>`
+    : `<div class="muted">אין הגבלות.</div>`}<div class="row">${b("addlimit", "➕ הוסף הגבלה")}</div></div>`;
+  // זמני שינה ושבת
+  const sch = k.schedules || [];
+  h += `<div class="sec"><h3>🌙 זמני שינה ושבת</h3>${sch.length ? `<ul class="list">${sch.map((s, i) =>
+    `<li><span class="grow">${s.k === "b" ? `🕯 שבת: משישי ${hm(s.f)} עד מוצאי שבת ${hm(s.t)}` : `🌙 שינה: כל יום מ-${hm(s.f)} עד ${hm(s.t)}`}</span>${b("delsched", "הסר", "danger", i)}</li>`).join("")}</ul>`
+    : `<div class="muted">אין זמנים.</div>`}<div class="row">${b("addsched", "➕ הוסף זמן שינה או שבת")}</div></div>`;
+  // דוח וניתוק
+  h += `<div class="sec row">${b("report", "📊 דוח שבועי")}${b("unlink", "נתק את הטלפון", "danger")}</div></div>`;
+  return h;
+}
+
+// ---------- חלון קטן (בחירה / שדות) ----------
+function dialog(title, bodyHtml, buttons) {
+  return new Promise(res => {
+    const d = $("#dlg"), f = $("#dlgForm");
+    f.innerHTML = `<h3>${esc(title)}</h3>${bodyHtml}<div class="row" style="margin-top:14px">${buttons.map((b, i) =>
+      `<button value="${i}" class="${b.cls || ""}">${esc(b.label)}</button>`).join("")}<button value="cancel">${buttons.length ? "ביטול" : "סגור"}</button></div>`;
+    d.onclose = () => res(d.returnValue === "cancel" || d.returnValue === "" ? null : {i: +d.returnValue, form: f});
+    d.returnValue = ""; d.showModal();
+    const first = f.querySelector("input,select"); if (first) first.focus();
+  });
+}
+const choose = async (title, options) => { const r = await dialog(title, "", options.map(o => ({label: o[0]}))); return r ? options[r.i][1] : null; };
+
+async function save(fn, okMsg) {
+  if (busy) return; busy = true;
+  try { await fn(); toast(okMsg || "✅ נשמר. יגיע לטלפון תוך דקה בערך."); } catch (e) { toast(friendly(e)); }
+  busy = false; load(true);
+}
+
+function setChild(k, o) {
+  return rpc("parent_set", {p_child: k.child_id, p_name: k.name, p_level: o.level ?? k.base_level, p_gambling: o.gambling ?? k.gambling,
+    p_drop_level: o.dropLevel ?? k.drop_level, p_drop_until: o.dropUntil !== undefined ? o.dropUntil : k.drop_until});
+}
+
+async function act(what, id, arg) {
+  const k = kids.find(x => x.child_id === id); if (!k) return;
+  const name = k.name || "הטלפון";
+  switch (what) {
+    case "pin": {
+      const r = await dialog(`סיסמה חדשה לטלפון של ${name}`,
+        `<p class="muted">שמור את הסיסמה במקום בטוח. מי שמחזיק בטלפון לא יראה אותה.</p>
+         <label class="field">סיסמה (לפחות 4 ספרות)<input id="p1" type="password" inputmode="numeric" class="ltr"></label>
+         <label class="field">שוב, לאימות<input id="p2" type="password" inputmode="numeric" class="ltr"></label>`, [{label: "שמור", cls: "main"}]);
+      if (!r) return;
+      const p1 = r.form.querySelector("#p1").value, p2 = r.form.querySelector("#p2").value;
+      if (!/^\d{4,}$/.test(p1)) return toast("הסיסמה צריכה להיות לפחות 4 ספרות");
+      if (p1 !== p2) return toast("הסיסמאות לא זהות");
+      const salt = randHex(16), hash = await sha256hex(salt + p1);
+      return save(() => rpc("parent_set_pin", {p_child: id, p_salt: salt, p_hash: hash}), "✅ הסיסמה נשמרה. היא תיקבע בטלפון תוך דקה בערך.");
+    }
+    case "unlock": {
+      const m = await choose(`לפתוח את ההגדרות של ${name} לכמה זמן?`, [["10 דקות", 10], ["30 דקות", 30], ["שעה", 60]]);
+      if (m) save(() => rpc("parent_unlock", {p_child: id, p_minutes: m}), "✅ ההגדרות ייפתחו בטלפון תוך דקה בערך.");
+      return;
+    }
+    case "lock": return save(() => rpc("parent_unlock", {p_child: id, p_minutes: 0}), "✅ ההגדרות יינעלו תוך דקה בערך.");
+    case "level": {
+      const l = +arg; if (l === k.base_level) return;
+      if (l < k.base_level && !confirm(`להוריד את ${name} ל${LEVELS[l]}?`)) return;
+      return save(() => setChild(k, {level: l, dropUntil: null}));
+    }
+    case "drop": {
+      const lvl = await choose("להוריד לאיזו רמה?", [1, 2, 3].filter(l => l < k.base_level).map(l => [LEVELS[l], l]));
+      if (!lvl) return;
+      const m = await choose("לכמה זמן?", [["חצי שעה", 30], ["שעה", 60], ["3 שעות", 180], ["עד סוף היום", minutesToMidnight()], ["שבוע", 7 * 1440]]);
+      if (!m) return;
+      return save(() => setChild(k, {dropLevel: lvl, dropUntil: new Date(Date.now() + m * 60000).toISOString()}));
+    }
+    case "undrop": return save(() => setChild(k, {dropUntil: null}));
+    case "gambling":
+      if (k.gambling && !confirm(`להפסיק לחסום הימורים אצל ${name}?`)) return;
+      return save(() => setChild(k, {gambling: !k.gambling}));
+    case "answer": {
+      const r = (k.requests || []).find(x => x.p === arg);
+      const m = await choose(`${name} מבקש לפתוח את ${r?.l || arg}`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120],
+        ["עד סוף היום", minutesToMidnight()], ["❌ לא מאשר", -1]]);
+      if (m === null) return;
+      return save(() => rpc("parent_answer", {p_child: id, p_pkg: arg, p_minutes: m < 0 ? 0 : m}), "✅ התשובה נשלחה.");
+    }
+    case "ack": return save(() => rpc("parent_ack_app", {p_child: id, p_pkg: arg}), "✅ אושר.");
+    case "blockapp": case "limitapp": {
+      const a = (k.new_apps || []).find(x => x.p === arg) || {p: arg, l: arg};
+      let m = 0;
+      if (what === "limitapp") { m = await pickMinutes(a.l); if (m === null) return; }
+      const list = (k.limits || []).filter(l => l.p !== arg).concat([{p: a.p, l: a.l, m}]);
+      return save(async () => { await rpc("parent_set_limits", {p_child: id, p_limits: list}); await rpc("parent_ack_app", {p_child: id, p_pkg: arg}); });
+    }
+    case "approvenew": return save(() => rpc("parent_set_approve_new", {p_child: id, p_on: !k.approve_new}));
+    case "dellimit": return save(() => rpc("parent_set_limits", {p_child: id, p_limits: (k.limits || []).filter(l => l.p !== arg)}));
+    case "addlimit": {
+      const apps = (k.apps || []).slice().sort((a, b) => (a.l || a.p).localeCompare(b.l || b.p, "he"));
+      if (!apps.length) return toast("הטלפון עוד לא שלח את רשימת האפליקציות שלו. נסה שוב בעוד כמה דקות.");
+      const r = await dialog(`הגבלת זמן אצל ${name}`,
+        `<label class="field">אפליקציה<select id="ap">${apps.map((a, i) => `<option value="${i}">${esc(a.l || a.p)}</option>`).join("")}</select></label>
+         <label class="field">כמה זמן ביום<select id="mm">${[["חסימה מלאה", 0], ["15 דקות", 15], ["30 דקות", 30], ["45 דקות", 45], ["שעה", 60],
+           ["שעה וחצי", 90], ["שעתיים", 120], ["3 שעות", 180]].map(o => `<option value="${o[1]}">${o[0]}</option>`).join("")}</select></label>`,
+        [{label: "שמור", cls: "main"}]);
+      if (!r) return;
+      const a = apps[+r.form.querySelector("#ap").value], m = +r.form.querySelector("#mm").value;
+      const list = (k.limits || []).filter(l => l.p !== a.p).concat([{p: a.p, l: a.l, m}]);
+      return save(() => rpc("parent_set_limits", {p_child: id, p_limits: list}));
+    }
+    case "delsched": {
+      const list = (k.schedules || []).filter((_, i) => i !== +arg);
+      return save(() => rpc("parent_set_schedules", {p_child: id, p_list: list}));
+    }
+    case "addsched": {
+      const times = []; for (let m = 0; m < 1440; m += 30) times.push(m);
+      const opt = (sel) => times.map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${hm(m)}</option>`).join("");
+      const r = await dialog("זמן חדש",
+        `<label class="field">סוג<select id="kd"><option value="s">🌙 שינה (כל יום)</option><option value="b">🕯 שבת (משישי עד מוצאי שבת)</option></select></label>
+         <label class="field">מתחיל ב-<select id="f">${opt(22 * 60)}</select></label>
+         <label class="field">נגמר ב-<select id="t">${opt(7 * 60)}</select></label>
+         <p class="muted">בשבת: "מתחיל" הוא השעה ביום שישי, ו"נגמר" הוא השעה במוצאי שבת.</p>`, [{label: "הוסף", cls: "main"}]);
+      if (!r) return;
+      const item = {k: r.form.querySelector("#kd").value, f: +r.form.querySelector("#f").value, t: +r.form.querySelector("#t").value};
+      if (item.k === "s" && item.f === item.t) return toast("השעות זהות");
+      return save(() => rpc("parent_set_schedules", {p_child: id, p_list: (k.schedules || []).concat([item])}));
+    }
+    case "report": return showReport(k);
+    case "unlink":
+      if (!confirm(`לנתק את ${name}?\nהטלפון ימשיך לעבוד עם ההגדרות האחרונות, אבל לא תוכל לשנות אותן מכאן. הגבלות הזמן שקבעת יימחקו.`)) return;
+      return save(() => rpc("parent_unlink", {p_child: id}), "הטלפון נותק.");
+  }
+}
+
+async function pickMinutes(label) {
+  return choose(`כמה זמן ביום ל-${label}?`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120]]);
+}
+
+function showReport(k) {
+  const r = k.report;
+  if (!r || !r.days) return dialog(`📊 דוח שבועי - ${k.name}`, `<p>עוד אין דוח. הטלפון שולח דוח כל כמה שעות (צריך שתהיה בו "גישה לנתוני שימוש").</p>`, []);
+  const max = Math.max(1, ...r.days.map(d => d.m));
+  const day = s => { const d = new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)); return d.toLocaleDateString("he-IL", {weekday: "short", day: "numeric", month: "numeric"}); };
+  const hours = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  const total = r.days.reduce((a, d) => a + d.m, 0), blocks = r.days.reduce((a, d) => a + (d.b || 0), 0);
+  dialog(`📊 דוח שבועי - ${k.name}`, `
+    <p>סה"כ בשבוע: <b>${hours(total)}</b> שעות · ממוצע ליום: <b>${hours(Math.round(total / 7))}</b> · חסימות: <b>${blocks}</b></p>
+    <table class="rep">${r.days.map(d => `<tr><td style="width:110px">${day(String(d.d))}</td>
+      <td><div class="bar" style="width:${Math.round(d.m / max * 100)}%"></div></td><td style="width:60px" class="ltr">${hours(d.m)}</td>
+      <td style="width:80px" class="muted">${d.b ? d.b + " חסימות" : ""}</td></tr>`).join("")}</table>
+    <h4>האפליקציות שהכי בשימוש</h4>
+    <ul class="list">${(r.apps || []).map(a => `<li><span class="grow">${esc(a.l)}</span><span class="ltr">${hours(a.m)}</span></li>`).join("") || "<li class='muted'>אין נתונים</li>"}</ul>
+    <p class="muted">עודכן: ${r.at ? when(r.at) : ""}</p>`, []);
+}
+
+// ---------- כפתורים למעלה ----------
+$("#btnRefresh").onclick = () => load();
+$("#btnLogout").onclick = async () => {
+  if (!confirm("לנתק את המחשב הזה? כדי לחזור צריך קוד חדש מהטלפון.")) return;
+  try { await rpc("parent_device_remove", {p_device: null}); } catch (e) {}
+  saveSession(null); showConnect();
+};
+$("#btnPair").onclick = async () => {
+  try {
+    const code = await rpc("create_pair_code");
+    dialog("➕ חיבור טלפון", `<p>בטלפון שרוצים לשמור עליו: פותחים את Eye Guard, מקישים את הסיסמה שלו (אם יש), לוחצים "🔗 חבר..." ומקלידים:</p>
+      <div class="bigcode">${esc(code)}</div><p class="muted">הקוד תקף ל-15 דקות. אחרי החיבור לוחצים "🔄 רענן".</p>`, []);
+  } catch (e) { toast(friendly(e)); }
+};
+
+// רענון אוטומטי כל חצי דקה (לא כשחלון פתוח)
+setInterval(() => { if (session && !$("#dlg").open && !busy && document.visibilityState === "visible") load(true); }, 30000);
+load();
+</script>
+</body>
+</html>
