@@ -1,11 +1,11 @@
 {
-  "code": 10,
-  "name": "1.6",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-1.6.apk",
+  "code": 11,
+  "name": "1.7",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-1.7.apk",
   "notes": {
-    "he": "עדכונים מתוך האפליקציה: מעכשיו לוחצים \"עדכן עכשיו\" ולא צריך להוריד מהאתר.",
-    "en": "In-app updates: from now on just tap \"Update now\" instead of downloading from the site.",
-    "ru": "Обновления в приложении: теперь просто нажмите «Обновить сейчас», без загрузки с сайта.",
-    "ar": "التحديث من داخل التطبيق: من الآن اضغط \"حدّث الآن\" بدلًا من التنزيل من الموقع."
+    "he": "סיסמה ופתיחה מרחוק: מהטלפון השני אפשר לקבוע סיסמה ולפתוח את ההגדרות לזמן קצר. אפשר לחבר גם טלפון של מבוגר.",
+    "en": "Remote password and unlock: the other phone can set the password and unlock settings for a short time. Adults' phones can be connected too.",
+    "ru": "Пароль и разблокировка удалённо: с другого телефона можно задать пароль и ненадолго открыть настройки. Можно подключить и телефон взрослого.",
+    "ar": "كلمة المرور والفتح عن بُعد: يمكن من الهاتف الآخر تعيين كلمة المرور وفتح الإعدادات لوقت قصير. يمكن ربط هاتف شخص بالغ أيضًا."
   }
 }
