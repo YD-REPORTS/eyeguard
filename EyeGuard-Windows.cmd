@@ -9,7 +9,7 @@ exit /b
 # מצבים: בלי פרמטרים = חלון (דורש מנהל). -Guard = המשימה המתוזמנת.
 param([switch]$Guard)
 
-$Version = "1.0"
+$Version = "1.0.1"
 $ErrorActionPreference = "Stop"
 $Dir = if ($env:EYEGUARD_DIR) { $env:EYEGUARD_DIR } else { Join-Path $env:ProgramData "EyeGuard" }
 $CfgPath = Join-Path $Dir "config.json"
@@ -422,7 +422,7 @@ function Show-Settings($c) {
 function Show-Pair($c) {
     Clear-Ui
     Add-Label "חיבור לטלפון של ההורה" 16 $true $Dark | Out-Null
-    Add-Label "בטלפון של ההורה: Eye Guard ← שליטה מרחוק ← חבר טלפון. מקלידים כאן את הקוד שמופיע שם." | Out-Null
+    Add-Label "בטלפון של ההורה: Eye Guard ← מכשירי המשפחה ← חבר טלפון. מקלידים כאן את הקוד שמופיע שם." | Out-Null
     $code = Add-Text "קוד (6 ספרות):"
     Add-Button "חבר" $true {
         $form.Cursor = "WaitCursor"
