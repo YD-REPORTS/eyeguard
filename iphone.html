@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Guard - סינון לאייפון</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--blue:#1f5fa8;--dark:#123f73;--bg:#f2f5fa;--line:#dce4ef;--muted:#5d6b7a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#17202c;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+  header{background:var(--dark);color:#fff;padding:14px 20px}
+  header a{color:#fff;text-decoration:none;font-weight:700}
+  main{max-width:640px;margin:0 auto;padding:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+  h1{font-size:24px;margin:6px 0;color:var(--dark)}
+  h2{font-size:19px;margin:0 0 8px;color:var(--dark)}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #c5d0dc;border-radius:10px;background:#fff}
+  button{font:inherit;font-weight:700;width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:var(--blue);color:#fff;cursor:pointer}
+  .muted{color:var(--muted);font-size:15px}
+  .warn{background:#fff4dd;color:#7a4a00;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+  .err{color:#b3261e;font-weight:600;margin-top:8px}
+  ol{padding-inline-start:22px;margin:0}
+  ol li{margin:8px 0}
+  #done{display:none}
+</style>
+</head>
+<body>
+<header><a href="./">🛡 Eye Guard</a></header>
+<main>
+  <h1>סינון אתרים לאייפון</h1>
+  <p class="muted">קובץ הגדרות קטן שמתקינים באייפון. מאותו רגע האייפון משתמש בשרת סינון, ואתרים לא ראויים נחסמים בכל האפליקציות ובכל הדפדפנים. אי אפשר להסיר אותו בלי הסיסמה שקובעים כאן.</p>
+
+  <div class="card">
+    <h2>1. בוחרים ומורידים</h2>
+    <div class="warn">את זה עושים <b>באייפון שרוצים להגן עליו</b>, בדפדפן Safari. את הסיסמה מקליד מי ששומר (הורה, או מי שאחראי), ולא בעל האייפון.</div>
+    <label for="level">רמת סינון</label>
+    <select id="level">
+      <option value="family" selected>מחמירה: עירום, חיפוש בטוח, יוטיוב מוגבל, חסימת VPN</option>
+      <option value="adult">בסיסית: עירום וחיפוש בטוח (יוטיוב רגיל)</option>
+    </select>
+    <label for="p1">סיסמה להסרה (לפחות 4 תווים)</label>
+    <input id="p1" type="password" autocomplete="new-password">
+    <label for="p2">שוב, לאימות</label>
+    <input id="p2" type="password" autocomplete="new-password">
+    <div id="msg" class="err"></div>
+    <button id="go">⬇ הורד את קובץ הסינון</button>
+    <p class="muted">הסיסמה נשמרת רק בתוך הקובץ שבאייפון. היא לא נשלחת לשום מקום. שומרים אותה במקום בטוח.</p>
+  </div>
+
+  <div class="card" id="done">
+    <h2>2. מתקינים באייפון</h2>
+    <ol>
+      <li>אם מופיעה השאלה "האתר מנסה להוריד פרופיל תצורה" לוחצים <b>"אפשר"</b>, ואז <b>"סגור"</b>.</li>
+      <li>פותחים <b>הגדרות</b>. למעלה מופיע <b>"הורד פרופיל"</b> (Profile Downloaded). לוחצים עליו.<br>
+        <span class="muted">אם לא מופיע: הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard.</span></li>
+      <li>לוחצים <b>"התקן"</b>, מקישים את קוד הנעילה של האייפון, ושוב <b>"התקן"</b>.</li>
+      <li>בודקים: הגדרות ← כללי ← ניהול VPN ומכשיר. צריך להופיע "Eye Guard - סינון".</li>
+    </ol>
+    <div class="warn">לחיזוק: מגדירים גם "זמן מסך" עם קוד שבעל האייפון לא יודע (ההסבר <a href="./#iphone">בעמוד הראשי</a>). לסינון הזה אין שליטה מרחוק; כדי לשנות רמה מסירים עם הסיסמה ומתקינים מחדש.</div>
+  </div>
+
+  <div class="card">
+    <h2>איך מסירים?</h2>
+    <p class="muted" style="margin:0">הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard - סינון ← "הסר פרופיל" ← מקישים את הסיסמה שנקבעה כאן.</p>
+  </div>
+</main>
+<script>
+const SERVERS = {
+  family: "https://doh.cleanbrowsing.org/doh/family-filter/",
+  adult: "https://doh.cleanbrowsing.org/doh/adult-filter/",
+};
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID().toUpperCase();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  return (h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)).toUpperCase();
+}
+const xml = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+
+function profile(level, password) {
+  const id = uuid(), dnsId = uuid(), pwId = uuid();
+  const name = level === "family" ? "מחמירה" : "בסיסית";
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>${SERVERS[level]}</string>
+      </dict>
+      <key>PayloadDisplayName</key><string>Eye Guard - שרת סינון</string>
+      <key>PayloadIdentifier</key><string>app.eyeguard.dns.${dnsId}</string>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key><string>${dnsId}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+    <dict>
+      <key>PayloadDisplayName</key><string>Eye Guard - סיסמה להסרה</string>
+      <key>PayloadIdentifier</key><string>app.eyeguard.password.${pwId}</string>
+      <key>PayloadType</key><string>com.apple.profileRemovalPassword</string>
+      <key>PayloadUUID</key><string>${pwId}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>RemovalPassword</key><string>${xml(password)}</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>סינון אתרים לא ראויים (רמה ${name}). הסרה רק עם סיסמה.</string>
+  <key>PayloadDisplayName</key><string>Eye Guard - סינון</string>
+  <key>PayloadIdentifier</key><string>app.eyeguard.profile.${id}</string>
+  <key>PayloadOrganization</key><string>Eye Guard</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>${id}</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
+`;
+}
+
+document.getElementById("go").onclick = () => {
+  const p1 = document.getElementById("p1").value, p2 = document.getElementById("p2").value;
+  const msg = document.getElementById("msg");
+  if (p1.length < 4) { msg.textContent = "הסיסמה צריכה להיות לפחות 4 תווים."; return; }
+  if (p1 !== p2) { msg.textContent = "הסיסמאות לא זהות."; return; }
+  msg.textContent = "";
+  const blob = new Blob([profile(document.getElementById("level").value, p1)], { type: "application/x-apple-aspen-config" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "EyeGuard-iPhone.mobileconfig";
+  document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById("p1").value = document.getElementById("p2").value = "";
+  document.getElementById("done").style.display = "block";
+  document.getElementById("done").scrollIntoView({ behavior: "smooth" });
+};
+</script>
+</body>
+</html>
