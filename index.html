@@ -81,6 +81,23 @@ section{padding:44px 0 8px}
 h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 8px;color:var(--h2);letter-spacing:-.3px}
 .sub{color:var(--muted);margin:0 0 22px}
 
+/* devices */
+.devs{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.devs{grid-template-columns:1fr 1fr}}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.dev h3{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.dev .tag{display:inline-block;margin:6px 0 10px;font-size:.85rem;font-weight:700;border-radius:20px;padding:2px 12px;background:var(--chip);color:var(--h2);align-self:flex-start}
+.dev .tag.full{background:#e3f5ea;color:#14804a}
+.dev .tag.none{background:#f1f3f6;color:var(--muted)}
+.dev ul{list-style:none;padding:0;margin:0 0 12px;flex:1}
+.dev li{padding:3px 0;display:flex;gap:8px}
+.dev li b{flex:none;width:1.2em;text-align:center}
+.dev li.no{color:var(--muted)}
+.dev .go{display:block;text-align:center;font-weight:800;text-decoration:none;border-radius:12px;padding:11px;background:var(--brand);color:#fff}
+.dev .go.soft{background:var(--chip);color:var(--h2)}
+.have{margin:0 0 10px;padding:0;list-style:none}
+.have li{padding:3px 0}
+
 /* features */
 .feats{display:grid;gap:14px;grid-template-columns:1fr}
 @media (min-width:640px){.feats{grid-template-columns:1fr 1fr}}
@@ -165,9 +182,9 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.svg" alt=""> Eye Guard</a>
     <nav>
+      <a class="link" href="#devices">לאיזה מכשיר</a>
       <a class="link" href="#features">מה היא עושה</a>
       <a class="link" href="#install">התקנה</a>
-      <a class="link" href="#iphone">אייפון</a>
       <a class="link" href="#faq">שאלות</a>
       <a class="pill" href="EyeGuard-1.9.apk" download>הורדה</a>
     </nav>
@@ -177,20 +194,20 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="badge">חינם · לאנדרואיד</div>
+      <div class="badge">חינם · אנדרואיד · אייפון · מחשב Windows</div>
       <h1>הטלפון נקי.<br><span>בלי מאמץ.</span></h1>
-      <p class="lead">Eye Guard חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא נותנת לבטל את ההגנה בלי סיסמה. בלי פרסומות, בלי מנוי, ובלי לאסוף מידע על מה שאתם עושים בטלפון.</p>
+      <p class="lead">Eye Guard חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא נותנת לבטל את ההגנה בלי סיסמה. בלי פרסומות, בלי מנוי, ובלי לאסוף מידע על מה שאתם עושים בטלפון. ההגנה המלאה היא באנדרואיד; לאייפון ולמחשב Windows יש הגנה חלקית, <a href="#devices" style="color:inherit;text-decoration:underline">כאן רואים בדיוק מה מקבלים</a>.</p>
       <div class="ctas">
         <a class="btn btn-main" href="EyeGuard-1.9.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
-          הורדת Eye Guard
+          הורדה לאנדרואיד
         </a>
         <button class="btn btn-ghost js-share" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
           שתף עם חבר
         </button>
       </div>
-      <div class="meta">גרסה <bdi>1.9</bdi> · גודל <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="#iphone">יש לך אייפון?</a></div>
+      <div class="meta">גרסה <bdi>1.9</bdi> · <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="#devices">אייפון או מחשב?</a></div>
     </div>
 
     <div class="phone" aria-hidden="true">
@@ -219,6 +236,70 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 </div>
 
 <main>
+
+<section id="devices">
+  <div class="wrap">
+    <h2>מה מקבלים בכל מכשיר</h2>
+    <p class="sub">כל מכשיר מאפשר דברים אחרים, ולכן ההגנה לא זהה בכולם. כאן כתוב בדיוק מה יש ומה אין, בלי הפתעות.</p>
+    <div class="devs">
+
+      <div class="dev">
+        <h3>📱 אנדרואיד</h3>
+        <span class="tag full">הגנה מלאה · אפליקציה</span>
+        <ul>
+          <li><b>✅</b>חסימת אתרים לא ראויים, ב-3 רמות</li>
+          <li><b>✅</b>חסימת אתרי הימורים</li>
+          <li><b>✅</b>חסימת אפליקציות (ברמה 3: רשתות חברתיות ויוטיוב)</li>
+          <li><b>✅</b>הגבלת זמן לכל אפליקציה, וזמני שינה ושבת</li>
+          <li><b>✅</b>אי אפשר למחוק או לכבות בלי סיסמה</li>
+          <li><b>✅</b>שליטה מרחוק מהטלפון או מהמחשב של ההורה</li>
+          <li><b>✅</b>התראה להורה אם מכבים את ההגנה, ודוח שבועי</li>
+        </ul>
+        <a class="go" href="#install">להורדה ולהתקנה</a>
+      </div>
+
+      <div class="dev">
+        <h3>🍎 אייפון</h3>
+        <span class="tag">הגנה חלקית · קובץ הגדרות + "זמן מסך"</span>
+        <ul>
+          <li><b>✅</b>חסימת אתרים לא ראויים בכל האפליקציות (קובץ סינון מהאתר)</li>
+          <li><b>✅</b>חיפוש בטוח, ויוטיוב מוגבל ברמה המחמירה</li>
+          <li><b>✅</b>אי אפשר להסיר את הסינון בלי סיסמה</li>
+          <li><b>✅</b>חסימת אפליקציות והגבלות זמן: עם "זמן מסך" של אפל</li>
+          <li class="no"><b>❌</b>אין אפליקציה של Eye Guard (אפל לא מאפשרת)</li>
+          <li class="no"><b>❌</b>אין שליטה מרחוק של Eye Guard (אפשר עם "שיתוף משפחתי" של אפל)</li>
+        </ul>
+        <a class="go" href="#iphone">הסבר לאייפון</a>
+      </div>
+
+      <div class="dev">
+        <h3>🖥 מחשב Windows</h3>
+        <span class="tag">הגנה חלקית · תוכנה קטנה</span>
+        <ul>
+          <li><b>✅</b>חסימת אתרים לא ראויים, בכל הדפדפנים</li>
+          <li><b>✅</b>חיפוש בטוח ב-Chrome, Edge, Brave ו-Firefox</li>
+          <li><b>✅</b>חסימת אתרי הימורים, וברמה 3 רשתות חברתיות ויוטיוב</li>
+          <li><b>✅</b>שליטה מרחוק מהטלפון של ההורה, כמו עוד טלפון</li>
+          <li><b>✅</b>ההגנה חוזרת לבד אם מכבים אותה</li>
+          <li class="no"><b>❌</b>אין הגבלות זמן ואין חסימת תוכנות</li>
+          <li class="no"><b>⚠</b>מי שמוגבל צריך משתמש Windows רגיל, לא מנהל</li>
+        </ul>
+        <a class="go" href="#windows">להורדה ולהתקנה</a>
+      </div>
+
+      <div class="dev">
+        <h3>💻 מחשב Mac</h3>
+        <span class="tag none">אין עדיין גרסה ל-Mac</span>
+        <ul>
+          <li class="no"><b>❌</b>התוכנה למחשב עובדת רק ב-Windows</li>
+          <li><b>✅</b>ב-Mac יש כלי מובנה וחינמי, "זמן מסך", שחוסם אתרים למבוגרים ומגביל זמן</li>
+        </ul>
+        <a class="go soft" href="#mac">איך מגדירים ב-Mac</a>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap narrow">
@@ -314,7 +395,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 
 <section id="install">
   <div class="wrap narrow">
-    <h2>התקנה, צעד אחר צעד</h2>
+    <h2>📱 התקנה באנדרואיד, צעד אחר צעד</h2>
     <p class="sub">האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
 
     <ol class="steps">
@@ -401,8 +482,15 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 
 <section id="windows">
   <div class="wrap narrow">
-    <h2>🖥 הגנה למחשב Windows</h2>
-    <p class="sub">אותו סינון כמו בטלפון, גם במחשב: שרת סינון לאתרים לא ראויים, חיפוש בטוח ב-Chrome, Edge, Brave ו-Firefox, וחסימת אתרי הימורים (וברמה 3 גם רשתות חברתיות ויוטיוב). כל 2 דקות ההגנה בודקת את עצמה וחוזרת אם מישהו כיבה אותה.</p>
+    <h2>🖥 מחשב Windows</h2>
+    <p class="sub">תוכנה קטנה ל-Windows 10 ו-11 (לא ל-Mac). היא מסננת את האינטרנט במחשב כמו סינון הרשת בטלפון, וכל 2 דקות בודקת את עצמה וחוזרת אם מישהו כיבה אותה.</p>
+    <ul class="have">
+      <li>✅ אתרים לא ראויים נחסמים בכל הדפדפנים ובכל התוכנות</li>
+      <li>✅ חיפוש בטוח בגוגל ובבינג, ויוטיוב מוגבל (מרמה 2), ב-Chrome, Edge, Brave ו-Firefox</li>
+      <li>✅ אתרי הימורים חסומים (אם בוחרים), וברמה 3 גם רשתות חברתיות ויוטיוב</li>
+      <li>✅ שליטה מרחוק: המחשב מופיע אצל ההורה כמו עוד טלפון, וההורה משנה רמה, קובע סיסמה ופותח או נועל</li>
+      <li>❌ אין הגבלות זמן, זמני שינה או חסימת תוכנות. אלה קיימים רק בטלפון אנדרואיד</li>
+    </ul>
     <p style="text-align:center;margin:18px 0"><a class="btn btn-main" style="background:#1F5FA8;color:#fff" href="EyeGuard-Windows.cmd" download>⬇ הורדה למחשב</a></p>
     <ol class="steps">
       <li><h3>מורידים ולוחצים פעמיים על הקובץ</h3>אם מופיע "Windows הגן על המחשב שלך": לוחצים <b>"מידע נוסף"</b> ← <b>"הפעל בכל זאת"</b>. אחר כך לוחצים <b>"כן"</b> בשאלה "לאפשר שינויים?".</li>
@@ -415,11 +503,19 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 
 <section id="iphone">
   <div class="wrap narrow">
-    <h2>יש לך אייפון?</h2>
-    <p class="sub">Eye Guard לא עובדת באייפון, אבל לאייפון יש כלי חינמי מובנה, <b>"זמן מסך"</b>, שעושה הרבה מאותו דבר.
-      כאן מוסבר איך להגדיר אותו, ואיך להקשות מאוד לעקוף אותו.</p>
-    <p style="text-align:center;margin:14px 0"><a class="btn btn-main" style="background:#1F5FA8;color:#fff" href="iphone">🛡 סינון אתרים לאייפון (קובץ הגדרות)</a></p>
-    <p class="sub" style="font-size:15px">קובץ קטן שמתקינים מהאתר, בלי App Store: האייפון מסנן אתרים לא ראויים בכל האפליקציות, ואי אפשר להסיר בלי סיסמה. מומלץ יחד עם "זמן מסך" למטה.</p>
+    <h2>🍎 אייפון</h2>
+    <p class="sub">אפל לא מאפשרת להתקין באייפון אפליקציה כמו Eye Guard. לכן באייפון ההגנה בנויה משני חלקים, ומומלץ לעשות את שניהם:</p>
+    <div class="parent" style="margin-top:0">
+      <h3>חלק 1: קובץ סינון של Eye Guard</h3>
+      <p>קובץ קטן שמתקינים מהאתר, בלי App Store. מאותו רגע האייפון מסנן אתרים לא ראויים בכל האפליקציות ובכל הדפדפנים, עם חיפוש בטוח (וברמה המחמירה גם יוטיוב מוגבל). אי אפשר להסיר אותו בלי הסיסמה שקובעים.
+        <br><span style="color:var(--muted)">אין לו שליטה מרחוק: כדי לשנות רמה מסירים עם הסיסמה ומתקינים מחדש.</span></p>
+      <p style="text-align:center;margin:14px 0 4px"><a class="btn btn-main" style="background:#1F5FA8;color:#fff" href="iphone">🛡 לקובץ הסינון לאייפון</a></p>
+    </div>
+    <div class="parent">
+      <h3>חלק 2: "זמן מסך" של אפל</h3>
+      <p>כלי חינמי שכבר נמצא בכל אייפון. איתו חוסמים אפליקציות, מגבילים זמן, ומונעים עקיפה. ההסבר המלא כאן למטה.</p>
+    </div>
+    <h3 style="margin:26px 0 10px;font-size:1.25rem;color:var(--h2)">איך מגדירים "זמן מסך"</h3>
     <div class="note" style="margin:0 0 16px">שמות התפריטים יכולים להשתנות מעט לפי גרסת ה-iOS. בסוגריים מופיע השם באנגלית, למי שהטלפון שלו באנגלית.</div>
 
     <ol class="steps">
@@ -479,7 +575,22 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   </div>
 </section>
 
+<section id="mac">
+  <div class="wrap narrow">
+    <h2>💻 מחשב Mac</h2>
+    <p class="sub">התוכנה של Eye Guard למחשב עובדת רק ב-Windows. ב-Mac יש כלי חינמי מובנה, "זמן מסך", שחוסם אתרים למבוגרים ומגביל זמן.</p>
+    <ol class="steps">
+      <li><h3>משתמש נפרד ורגיל</h3>למי שמוגבל פותחים משתמש משלו, <b>לא מנהל</b>: <b>הגדרות המערכת</b> ← <span class="k">משתמשים וקבוצות</span> <span class="en">(Users &amp; Groups)</span> ← "הוסף משתמש".</li>
+      <li><h3>מדליקים "זמן מסך" למשתמש הזה</h3><b>הגדרות המערכת</b> ← <span class="k">זמן מסך</span> <span class="en">(Screen Time)</span> ← בוחרים את המשתמש למעלה ← מדליקים.</li>
+      <li><h3>חוסמים אתרים למבוגרים</h3>בתוך זמן מסך: <span class="k">תוכן ופרטיות</span> <span class="en">(Content &amp; Privacy)</span> ← מדליקים ← <span class="k">תוכן מאתרים</span> ← <b>"הגבל אתרים למבוגרים"</b>. שם אפשר גם להוסיף אתרים לחסימה (הימורים, רשתות).</li>
+      <li><h3>נועלים בקוד</h3>מדליקים <b>"נעל את הגדרות זמן מסך"</b> <span class="en">(Lock Screen Time Settings)</span> וקובעים קוד שמי שמוגבל לא יודע.</li>
+    </ol>
+    <div class="note">חסימת האתרים של "זמן מסך" עובדת בעיקר ב-Safari. כדאי לחסום שם גם דפדפנים אחרים (Chrome וכו') דרך "מגבלות אפליקציות", או לא להתקין אותם.</div>
+  </div>
+</section>
+
 <section id="faq">
+
   <div class="wrap narrow">
     <h2>שאלות נפוצות</h2>
     <details>
@@ -488,8 +599,13 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
     </details>
     <details>
       <summary>יש גרסה לאייפון?</summary>
-      <p>לא. Eye Guard עובדת רק באנדרואיד 8 ומעלה. לאייפון יש כלי חינמי מובנה, "זמן מסך". <a href="#iphone">כאן מוסבר איך להגדיר אותו</a>.</p>
+      <p>אין אפליקציה, כי אפל לא מאפשרת להתקין אפליקציה כזו מחוץ ל-App Store. יש קובץ סינון של Eye Guard שמתקינים מהאתר (חוסם אתרים לא ראויים, ואי אפשר להסיר בלי סיסמה), ויחד איתו "זמן מסך" של אפל לחסימת אפליקציות והגבלות זמן. <a href="#iphone">כאן מוסבר הכול</a>.</p>
     </details>
+    <details>
+      <summary>יש גרסה למחשב?</summary>
+      <p>יש תוכנה ל-Windows 10 ו-11: סינון אתרים, חיפוש בטוח ושליטה מרחוק. אין בה הגבלות זמן. <a href="#windows">כאן מוסבר</a>. ל-Mac אין עדיין גרסה; ב-Mac משתמשים ב"זמן מסך" המובנה, <a href="#mac">כאן מוסבר איך</a>.</p>
+    </details>
+
     <details>
       <summary>למה הטלפון מזהיר שהאפליקציה מסוכנת?</summary>
       <p>כי היא לא נמצאת בחנות Google Play, והיא משתמשת ב"נגישות" כדי לזהות ולסגור אפליקציות ואתרים חסומים. Google מזהירה על כל אפליקציה כזו. Eye Guard לא שולחת שום דבר ממה שקורה בטלפון.</p>
@@ -547,7 +663,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
     <div class="ctas">
       <a class="btn btn-main" href="EyeGuard-1.9.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
-        הורדת Eye Guard
+        הורדה לאנדרואיד
       </a>
       <button class="btn btn-ghost js-share" type="button">שתף עם חבר</button>
     </div>
