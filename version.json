@@ -1,11 +1,11 @@
 {
-  "code": 12,
-  "name": "1.8",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-1.8.apk",
+  "code": 13,
+  "name": "1.9",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-1.9.apk",
   "notes": {
-    "he": "שליטה מהמחשב: \"🖥 חבר מחשב או הורה נוסף\" ושולטים בכל הטלפונים מהדפדפן. האפליקציה גם מותאמת למסך רחב.",
-    "en": "Control from a computer: \"🖥 Connect a computer or another parent\" and manage all phones from the browser. The app also fits wide screens.",
-    "ru": "Управление с компьютера: «🖥 Подключить компьютер или второго родителя» — и все телефоны под контролем из браузера. Приложение подстроено под широкий экран.",
-    "ar": "التحكم من الحاسوب: \"🖥 اربط حاسوبًا أو وليّ أمر آخر\" وتحكّم بكل الهواتف من المتصفح. التطبيق يناسب الشاشات العريضة أيضًا."
+    "he": "עיצוב חדש: כל חלק בכרטיס משלו, כפתורים ברורים יותר וצבעים נעימים.",
+    "en": "New look: each section in its own card, clearer buttons and calmer colors.",
+    "ru": "Новый дизайн: каждый раздел в своей карточке, понятные кнопки и спокойные цвета.",
+    "ar": "تصميم جديد: كل قسم في بطاقة خاصة، أزرار أوضح وألوان مريحة."
   }
 }
