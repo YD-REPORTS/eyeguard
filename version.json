@@ -1,11 +1,11 @@
 {
-  "code": 16,
-  "name": "2.2",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.2.apk",
+  "code": 17,
+  "name": "2.3",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.3.apk",
   "notes": {
-    "he": "חדש: כפתור \"💙 לתמוך ב-Eye Guard\". הפרויקט נעשה בהתנדבות, וכל תמיכה עוזרת.",
-    "en": "New: a \"💙 Support Eye Guard\" button. The project is run by volunteers, and every bit of support helps.",
-    "ru": "Новое: кнопка «💙 Поддержать Eye Guard». Проект делается добровольно, и любая поддержка помогает.",
-    "ar": "جديد: زر \"💙 ادعم Eye Guard\". المشروع تطوعي، وكل دعم يساعد."
+    "he": "שיפור קטן: ההגנות המתקדמות (בעל מכשיר, נעילת DNS) מסומנות עכשיו \"לא חובה\". ההגנה עובדת מצוין גם בלעדיהן.",
+    "en": "Small improvement: the advanced protections (device owner, DNS lock) are now marked \"optional\". Protection works fine without them.",
+    "ru": "Небольшое улучшение: расширенная защита (владелец устройства, блокировка DNS) теперь помечена как «необязательно». Защита работает и без неё.",
+    "ar": "تحسين صغير: الحمايات المتقدمة (مالك الجهاز، قفل DNS) أصبحت معلّمة \"اختياري\". الحماية تعمل جيدًا بدونها."
   }
 }
