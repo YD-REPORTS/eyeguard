@@ -1,11 +1,11 @@
 {
-  "code": 15,
-  "name": "2.1",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.1.apk",
+  "code": 16,
+  "name": "2.2",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.2.apk",
   "notes": {
-    "he": "חדש: בוחרים למה צריך את Eye Guard בטלפון: לשמור על הטלפון שלי, לשלוט בטלפונים של הילדים, או גם וגם. וגם: העדכון מול מכשירי המשפחה חסכוני יותר.",
-    "en": "New: choose why you need Eye Guard on this phone: to protect my phone, to manage my children's phones, or both. Also: syncing with family devices is lighter.",
-    "ru": "Новое: выберите, зачем вам Eye Guard на этом телефоне: защитить мой телефон, управлять телефонами детей или и то и другое. Также: синхронизация с устройствами семьи стала легче.",
-    "ar": "جديد: اختر لماذا تحتاج Eye Guard على هذا الهاتف: لحماية هاتفي، أو للتحكم في هواتف الأطفال، أو كلاهما. وأيضًا: المزامنة مع أجهزة العائلة أخف."
+    "he": "חדש: כפתור \"💙 לתמוך ב-Eye Guard\". הפרויקט נעשה בהתנדבות, וכל תמיכה עוזרת.",
+    "en": "New: a \"💙 Support Eye Guard\" button. The project is run by volunteers, and every bit of support helps.",
+    "ru": "Новое: кнопка «💙 Поддержать Eye Guard». Проект делается добровольно, и любая поддержка помогает.",
+    "ar": "جديد: زر \"💙 ادعم Eye Guard\". المشروع تطوعي، وكل دعم يساعد."
   }
 }

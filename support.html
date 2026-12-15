@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Guard - לתמוך בפרויקט</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--blue:#1f5fa8;--dark:#123f73;--bg:#f2f5fa;--line:#dce4ef;--muted:#5d6b7a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#17202c;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+  header{background:var(--dark);color:#fff;padding:14px 20px}
+  header a{color:#fff;text-decoration:none;font-weight:700}
+  main{max-width:640px;margin:0 auto;padding:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+  h1{font-size:26px;margin:6px 0;color:var(--dark)}
+  h2{font-size:19px;margin:0 0 8px;color:var(--dark)}
+  ul{padding-inline-start:22px;margin:0}
+  ul li{margin:8px 0}
+  .muted{color:var(--muted);font-size:15px}
+  .btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;margin-top:12px;padding:14px;border:0;border-radius:14px;color:#fff;cursor:pointer;text-decoration:none}
+  .bit{background:#0d7a6b}
+  .paybox{background:#1f5fa8}
+  .num{font-size:26px;font-weight:800;letter-spacing:1px;text-align:center;direction:ltr;margin:6px 0 0}
+  .soon{background:#fff4dd;color:#7a4a00;border-radius:12px;padding:10px 14px;font-size:15px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#17202c;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;display:none}
+</style>
+</head>
+<body>
+<header><a href="./">🛡 Eye Guard</a></header>
+<main>
+  <h1>💙 לתמוך ב-Eye Guard</h1>
+  <p>Eye Guard חינמית, ותישאר חינמית לכולם. אין בה פרסומות, והיא לא אוספת עליך מידע.</p>
+
+  <div class="card">
+    <h2>למה בכלל לתמוך?</h2>
+    <ul>
+      <li><b>הכל נעשה בהתנדבות.</b> אף אחד לא מקבל משכורת על הפרויקט.</li>
+      <li><b>היום עונה לפניות רק אדם אחד.</b> הרבה פונים, ואי אפשר לענות לכולם מיד. אני מצטער על כל מי שחיכה.</li>
+      <li><b>כדי לענות לכולם צריך עוד אנשים.</b> התמיכה תעזור לבנות צוות קטן שיעזור בהתקנה ויענה לשאלות מהר יותר.</li>
+      <li><b>השרת עולה כסף כשהוא גדל.</b> כל טלפון שמחובר ל"מכשירי המשפחה" משתמש בשרת. כשיהיו הרבה מכשירים, צריך לשלם עליו.</li>
+      <li><b>יש עוד מה לבנות:</b> גרסה מלאה לאייפון, גרסה ל-Mac, ושיפורים שאנשים מבקשים.</li>
+    </ul>
+    <p style="margin-bottom:0"><b>כל סכום עוזר, גם קטן.</b> תודה מכל הלב 🙏</p>
+  </div>
+
+  <div class="card" id="bitCard">
+    <h2>תמיכה בביט</h2>
+    <div id="bitBox"></div>
+  </div>
+
+  <div class="card" id="payboxCard">
+    <h2>תמיכה ב-PayBox</h2>
+    <div id="payboxBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>✉️ צרו קשר</h2>
+    <p style="margin:0">שאלות, בעיות בהתקנה, או רוצים לעזור בהתנדבות? כתבו ל:<br><a href="mailto:eye.guard.c@gmail.com" dir="ltr" style="font-weight:700;white-space:nowrap">eye.guard.c@gmail.com</a><br><span class="muted">אני עונה ברגע שאני יכול. תודה על הסבלנות.</span></p>
+  </div>
+
+  <p class="muted">Eye Guard היא פרויקט פרטי ולא עמותה. התמיכה היא מתנה לפרויקט, ולא ניתנת עליה קבלה לזיכוי במס.</p>
+</main>
+<div class="toast" id="toast">המספר הועתק</div>
+
+<script>
+// ===== כאן מכניסים את הפרטים =====
+var BIT_PHONE = "055-7767232";
+var PAYBOX_URL = "";  // הקישור של קבוצת PayBox, מתחיל ב-https://
+// ==================================
+
+function soon(){ return '<div class="soon">עוד מעט יופיע כאן. תודה על הסבלנות!</div>'; }
+
+var bit = document.getElementById("bitBox");
+if (BIT_PHONE) {
+  bit.innerHTML =
+    '<p style="margin:0">פותחים את אפליקציית ביט, בוחרים "העברה", ומקלידים את המספר:</p>' +
+    '<div class="num" id="bitNum"></div>' +
+    '<button class="btn bit" id="copyBit">📋 העתק את המספר</button>';
+  document.getElementById("bitNum").textContent = BIT_PHONE;
+  document.getElementById("copyBit").onclick = function(){
+    var t = BIT_PHONE.replace(/\D/g, "");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){
+      var x = document.getElementById("toast"); x.style.display = "block";
+      setTimeout(function(){ x.style.display = "none"; }, 1800);
+    }, function(){ prompt("העתק את המספר:", t); });
+  };
+} else bit.innerHTML = soon();
+
+var pb = document.getElementById("payboxBox");
+if (/^https:\/\//.test(PAYBOX_URL)) {
+  pb.innerHTML = '<p style="margin:0">לוחצים על הכפתור ובוחרים סכום.</p>' +
+    '<a class="btn paybox" id="pbLink" target="_blank" rel="noopener">💙 לתמוך דרך PayBox</a>';
+  document.getElementById("pbLink").href = PAYBOX_URL;
+} else document.getElementById("payboxCard").style.display = "none";
+</script>
+</body>
+</html>
