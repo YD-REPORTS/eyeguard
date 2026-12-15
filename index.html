@@ -187,7 +187,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
       <a class="link" href="#install">התקנה</a>
       <a class="link" href="#faq">שאלות</a>
       <a class="link" href="support">💙 לתמוך</a>
-      <a class="pill" href="EyeGuard-2.3.apk" download>הורדה</a>
+      <a class="pill" href="download">הורדה</a>
     </nav>
   </div>
 </div>
@@ -199,16 +199,20 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
       <h1>הטלפון נקי.<br><span>בלי מאמץ.</span></h1>
       <p class="lead">Eye Guard חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא נותנת לבטל את ההגנה בלי סיסמה. בלי פרסומות, בלי מנוי, ובלי לאסוף מידע על מה שאתם עושים בטלפון. ההגנה המלאה היא באנדרואיד; לאייפון ולמחשב Windows יש הגנה חלקית, <a href="#devices" style="color:inherit;text-decoration:underline">כאן רואים בדיוק מה מקבלים</a>.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="EyeGuard-2.3.apk" download id="mainDl">
+        <a class="btn btn-main" href="EyeGuard-2.3.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
           הורדה לאנדרואיד
+        </a>
+        <a class="btn btn-main" href="iphone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
+          התקנה לאייפון
         </a>
         <button class="btn btn-ghost js-share" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
           שתף עם חבר
         </button>
       </div>
-      <div class="meta">גרסה <bdi>2.3</bdi> · <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="iphone">🍎 יש לך אייפון?</a> · <a href="#windows">🖥 מחשב?</a></div>
+      <div class="meta">גרסה <bdi>2.3</bdi> · <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="#windows">🖥 יש גם למחשב Windows</a></div>
     </div>
 
     <div class="phone" aria-hidden="true">
@@ -675,6 +679,10 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
         הורדה לאנדרואיד
       </a>
+      <a class="btn btn-main" href="iphone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
+        התקנה לאייפון
+      </a>
       <button class="btn btn-ghost js-share" type="button">שתף עם חבר</button>
     </div>
   </div>
@@ -704,17 +712,6 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
         location.href = 'https://wa.me/?text=' + encodeURIComponent(full);
       }
     });
-  });
-})();
-</script>
-<script>
-// באייפון הכפתור הראשי מוביל להתקנת קובץ הסינון במקום להורדת האפליקציה לאנדרואיד
-(function(){
-  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (!ios) return;
-  document.querySelectorAll("a[download]").forEach(function(a){
-    a.removeAttribute("download"); a.href = "iphone";
-    a.innerHTML = "🍎 התקנה לאייפון";
   });
 })();
 </script>
