@@ -79,7 +79,7 @@
 <script>
 // ===== כאן מכניסים את הפרטים =====
 var BIT_PHONE = "";  // מספר שמחובר לביט, לדוגמה "050-1234567"
-var PAYBOX_URL = "";  // הקישור של קבוצת PayBox, מתחיל ב-https://
+var PAYBOX_URL = "https://links.payboxapp.com/W0nyUZ1ET8b";
 var PAYPAL_URL = "";  // "https://paypal.me/EyeGuardApp" - מוסתר עד שהגבלת החשבון ב-PayPal תוסר
 // ==================================
 
@@ -103,7 +103,7 @@ if (BIT_PHONE) {
 
 var pb = document.getElementById("payboxBox");
 if (/^https:\/\//.test(PAYBOX_URL)) {
-  pb.innerHTML = '<p style="margin:0">לוחצים על הכפתור ובוחרים סכום.</p>' +
+  pb.innerHTML = '<p style="margin:0">לוחצים על הכפתור מהטלפון, והקבוצה "Eye Guard" נפתחת באפליקציית PayBox. בוחרים סכום ומעבירים.</p><p class="muted" style="margin:6px 0 0">צריך את אפליקציית PayBox. במחשב יופיע קוד לסריקה עם הטלפון.</p>' +
     '<a class="btn paybox" id="pbLink" target="_blank" rel="noopener">💙 לתמוך דרך PayBox</a>';
   document.getElementById("pbLink").href = PAYBOX_URL;
 } else document.getElementById("payboxCard").style.display = "none";
