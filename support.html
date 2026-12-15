@@ -44,6 +44,11 @@
     <p style="margin-bottom:0"><b>כל סכום עוזר, גם קטן.</b> תודה מכל הלב 🙏</p>
   </div>
 
+  <div class="card" id="soonCard" style="display:none">
+    <h2>איך תומכים?</h2>
+    <div class="soon">אפשרויות התמיכה יעלו כאן בקרוב. תודה על הסבלנות!</div>
+  </div>
+
   <div class="card" id="bitCard">
     <h2>תמיכה בביט</h2>
     <div id="bitBox"></div>
@@ -56,7 +61,8 @@
 
   <div class="card">
     <h2>✉️ צרו קשר</h2>
-    <p style="margin:0">שאלות, בעיות בהתקנה, או רוצים לעזור בהתנדבות? כתבו ל:<br><a href="mailto:eye.guard.c@gmail.com" dir="ltr" style="font-weight:700;white-space:nowrap">eye.guard.c@gmail.com</a><br><span class="muted">אני עונה ברגע שאני יכול. תודה על הסבלנות.</span></p>
+    <p style="margin:0">שאלות, בעיות בהתקנה, או רוצים לעזור בהתנדבות? כתבו במייל:<br><a href="mailto:eye.guard.c@gmail.com" dir="ltr" style="font-weight:700;white-space:nowrap">eye.guard.c@gmail.com</a><br><span class="muted">אני עונה ברגע שאני יכול. תודה על הסבלנות.</span></p>
+    <a class="btn" style="background:#1a8f4c" href="https://wa.me/972557767232" target="_blank" rel="noopener">💬 כתבו לנו בווצאפ</a>
   </div>
 
   <p class="muted">Eye Guard היא פרויקט פרטי ולא עמותה. התמיכה היא מתנה לפרויקט, ולא ניתנת עליה קבלה לזיכוי במס.</p>
@@ -65,7 +71,7 @@
 
 <script>
 // ===== כאן מכניסים את הפרטים =====
-var BIT_PHONE = "055-7767232";
+var BIT_PHONE = "";  // מספר שמחובר לביט, לדוגמה "050-1234567"
 var PAYBOX_URL = "";  // הקישור של קבוצת PayBox, מתחיל ב-https://
 // ==================================
 
@@ -85,7 +91,7 @@ if (BIT_PHONE) {
       setTimeout(function(){ x.style.display = "none"; }, 1800);
     }, function(){ prompt("העתק את המספר:", t); });
   };
-} else bit.innerHTML = soon();
+} else document.getElementById("bitCard").style.display = "none";
 
 var pb = document.getElementById("payboxBox");
 if (/^https:\/\//.test(PAYBOX_URL)) {
@@ -93,6 +99,7 @@ if (/^https:\/\//.test(PAYBOX_URL)) {
     '<a class="btn paybox" id="pbLink" target="_blank" rel="noopener">💙 לתמוך דרך PayBox</a>';
   document.getElementById("pbLink").href = PAYBOX_URL;
 } else document.getElementById("payboxCard").style.display = "none";
+if (!BIT_PHONE && !/^https:\/\//.test(PAYBOX_URL)) document.getElementById("soonCard").style.display = "block";
 </script>
 </body>
 </html>
