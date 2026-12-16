@@ -1,11 +1,11 @@
 {
-  "code": 18,
-  "name": "2.4",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.4.apk",
+  "code": 19,
+  "name": "2.5",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-2.5.apk",
   "notes": {
-    "he": "חדש: בהתקנה בוחרים מי ישתמש (רק אני / רק הילדים / כולם), והסיסמה נקבעת מיד. כשילד מתחבר, האפליקציה מבקשת לקבוע לו סיסמה.",
-    "en": "New: during setup you choose who will use it (just me / only the kids / everyone), and the password is set right away. When a child connects, the app asks you to set a password for them.",
-    "ru": "Новое: при установке выбираете, кто будет пользоваться (только я / только дети / все), и пароль задаётся сразу. Когда ребёнок подключается, приложение просит задать для него пароль.",
-    "ar": "جديد: عند الإعداد تختار من سيستخدم التطبيق (أنا فقط / الأطفال فقط / الجميع)، وتُضبط كلمة المرور فورًا. عندما يتصل طفل، يطلب التطبيق ضبط كلمة مرور له."
+    "he": "חדש: בהגבלת זמן אפשר לבחור בעצמך כמה שעות ודקות ביום. ובשבת: אין התראה שהטלפון של הילד לא מחובר, אם הוא כובה ביום שישי.",
+    "en": "New: for time limits you can choose any number of hours and minutes a day. And on Shabbat: no alert that the child's phone is offline if it was turned off on Friday.",
+    "ru": "Новое: в ограничении времени можно выбрать любое количество часов и минут в день. А в Шаббат: нет уведомления, что телефон ребёнка не на связи, если его выключили в пятницу.",
+    "ar": "جديد: في حدود الوقت يمكنك اختيار أي عدد من الساعات والدقائق يوميًا. وفي يوم السبت: لا تنبيه بأن هاتف الطفل غير متصل إذا أُغلق يوم الجمعة."
   }
 }
