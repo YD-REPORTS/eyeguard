@@ -54,12 +54,6 @@
     <div id="bitBox"></div>
   </div>
 
-  <div class="card" id="paypalCard">
-    <h2>תמיכה ב-PayPal</h2>
-    <p style="margin:0">לוחצים על הכפתור, בוחרים סכום ומשלמים. כרגע צריך חשבון PayPal. בקרוב תתווסף גם אפשרות לשלם בכרטיס אשראי בלי להירשם.</p>
-    <a class="btn" id="ppLink" style="background:#003087" target="_blank" rel="noopener">💙 לתמוך דרך PayPal</a>
-    <p class="muted" style="margin:8px 0 0">בעמוד התשלום יופיע השם <b>Eye Guard</b>.</p>
-  </div>
 
   <div class="card" id="payboxCard">
     <h2>תמיכה ב-PayBox</h2>
@@ -80,7 +74,6 @@
 // ===== כאן מכניסים את הפרטים =====
 var BIT_PHONE = "";  // מספר שמחובר לביט, לדוגמה "050-1234567"
 var PAYBOX_URL = "https://links.payboxapp.com/W0nyUZ1ET8b";
-var PAYPAL_URL = "";  // "https://paypal.me/EyeGuardApp" - מוסתר עד שהגבלת החשבון ב-PayPal תוסר
 // ==================================
 
 function soon(){ return '<div class="soon">עוד מעט יופיע כאן. תודה על הסבלנות!</div>'; }
@@ -107,8 +100,7 @@ if (/^https:\/\//.test(PAYBOX_URL)) {
     '<a class="btn paybox" id="pbLink" target="_blank" rel="noopener">💙 לתמוך דרך PayBox</a>';
   document.getElementById("pbLink").href = PAYBOX_URL;
 } else document.getElementById("payboxCard").style.display = "none";
-if (/^https:\/\//.test(PAYPAL_URL)) document.getElementById("ppLink").href = PAYPAL_URL; else document.getElementById("paypalCard").style.display = "none";
-if (!BIT_PHONE && !/^https:\/\//.test(PAYBOX_URL) && !/^https:\/\//.test(PAYPAL_URL)) document.getElementById("soonCard").style.display = "block";
+if (!BIT_PHONE && !/^https:\/\//.test(PAYBOX_URL)) document.getElementById("soonCard").style.display = "block";
 </script>
 </body>
 </html>

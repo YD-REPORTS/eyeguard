@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex">
 <title>Eye Guard - מכשירי המשפחה</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eye Guard">
 <style>
   :root{--blue:#1f5fa8;--blue2:#e8f0fa;--bg:#f4f7fb;--card:#fff;--text:#1d2733;--muted:#5d6b7a;--red:#c0392b;--green:#1e8449;--warn:#fff4dd;--line:#dde4ec}
   *{box-sizing:border-box}
@@ -13,6 +17,8 @@
   header{background:#1d2733;color:#fff;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   header h1{font-size:20px;margin:0;flex:1}
   header a,header button{color:#fff}
+  header button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+  header button:hover{background:rgba(255,255,255,.26)}
   main{max-width:1400px;margin:0 auto;padding:24px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:20px}
 
@@ -59,6 +65,7 @@
   <span id="who" class="muted" style="color:#c9d4df"></span>
   <button id="btnRefresh" hidden>🔄 רענן</button>
   <button id="btnPair" hidden>➕ חבר טלפון</button>
+  <button id="btnBackup" hidden>🔗 חבר מכשיר נוסף</button>
   <button id="btnLogout" hidden>🚪 נתק את המחשב הזה</button>
 </header>
 <main id="app"></main>
@@ -144,11 +151,17 @@ function friendly(e) {
 
 // ---------- מסך חיבור ----------
 function showConnect() {
-  $("#btnRefresh").hidden = $("#btnPair").hidden = $("#btnLogout").hidden = true;
+  $("#btnRefresh").hidden = $("#btnPair").hidden = $("#btnLogout").hidden = $("#btnBackup").hidden = true;
   $("#who").textContent = "";
   app.innerHTML = `
   <div class="card center">
-    <h2>🖥 חיבור המחשב לטלפון שלך</h2>
+    <h2>📱 אין לך את Eye Guard בטלפון?</h2>
+    <p>למשל אם יש לך אייפון. אפשר לנהל מכאן, מהדפדפן, את הטלפונים של הילדים: רמה, הגבלות זמן, זמני שינה ושבת, סיסמה ופתיחה מרחוק.</p>
+    <div class="row"><button class="main" id="startHere">🏠 להתחיל מכאן</button></div>
+    <p class="muted">הטלפונים של הילדים צריכים להיות אנדרואיד. באייפון של ילד אין שליטה מרחוק (אפל לא מאפשרת), אבל אפשר להתקין בו את קובץ הסינון.</p>
+  </div>
+  <div class="card center">
+    <h2>🖥 יש לך קוד חיבור?</h2>
     <p>כך תוכל לשלוט מהמחשב בכל הטלפונים שמחוברים לטלפון שלך: רמה, הגבלות זמן, זמני שינה ושבת, סיסמה ופתיחה מרחוק.</p>
     <ol>
       <li>בטלפון שלך: פותחים את Eye Guard ← "🏠 פתח את מכשירי המשפחה".</li>
@@ -160,6 +173,16 @@ function showConnect() {
     <div class="row"><button class="main" id="go">התחבר</button></div>
     <p class="muted">חשוב: חבר רק מחשב שלך. מי שיושב במחשב המחובר יכול לשנות את ההגדרות של הטלפונים.</p>
   </div>`;
+  $("#startHere").onclick = async () => {
+    $("#startHere").disabled = true;
+    try {
+      const j = await http("POST", "/auth/v1/signup", {}, false);
+      saveSession({access_token: j.access_token, refresh_token: j.refresh_token});
+      localStorage.setItem("eg_owner", "1");
+      toast("✅ מוכן. עכשיו מחברים את הטלפון של הילד.");
+      load();
+    } catch (e) { saveSession(null); toast(friendly(e)); $("#startHere").disabled = false; }
+  };
   $("#go").onclick = async () => {
     const code = $("#code").value.replace(/\D/g, "");
     if (code.length !== 8) return toast("הקוד צריך להיות 8 ספרות");
@@ -180,6 +203,7 @@ let busy = false;
 async function load(quiet) {
   if (!session) return showConnect();
   $("#btnRefresh").hidden = $("#btnPair").hidden = $("#btnLogout").hidden = false;
+  $("#btnBackup").hidden = !isOwner();
   if (!quiet) app.innerHTML = `<p class="muted">טוען...</p>`;
   try {
     const cols = "child_id,name,base_level,gambling,drop_level,drop_until,last_seen,app_version,problem,problem_at,limits," +
@@ -189,7 +213,7 @@ async function load(quiet) {
       // מחשב שההורה ניתק מהטלפון שלו כבר לא שייך לאף משפחה (family_id = הוא עצמו)
       const fid = await rpc("family_id");
       const sub = JSON.parse(atob(session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub;
-      if (fid === sub) { saveSession(null); showConnect(); return toast("המחשב נותק מהטלפון. אפשר לחבר שוב עם קוד חדש."); }
+      if (fid === sub && !isOwner()) { saveSession(null); showConnect(); return toast("המחשב נותק מהטלפון. אפשר לחבר שוב עם קוד חדש."); }
     }
     render();
   } catch (e) {
@@ -227,6 +251,18 @@ function shabbatQuiet(now, last) {
   return last >= start.getTime();
 }
 
+// הורה שהתחיל מהדפדפן (בלי אפליקציה): הדפדפן הזה הוא "הבעלים" של המשפחה
+function isOwner() { return localStorage.getItem("eg_owner") === "1"; }
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+function ownerTips() {
+  if (!isOwner()) return "";
+  const tips = [];
+  if (IOS && !STANDALONE) tips.push(`<b>📲 הוסיפו את העמוד למסך הבית</b>: לוחצים על כפתור השיתוף <b>⬆</b> בספארי ← <b>הוסף למסך הבית</b>. ככה הוא נפתח כמו אפליקציה, והאייפון לא ימחק את החיבור.`);
+  tips.push(`<b>🔗 גיבוי</b>: החיבור שמור רק בדפדפן הזה. כדאי לחבר עוד מכשיר (בן או בת הזוג, או מחשב) עם הכפתור "🔗 חבר מכשיר נוסף" למעלה, כדי שלא תאבדו את השליטה אם הדפדפן יימחק.`);
+  return `<div class="card" style="background:#FFF6E0">${tips.map(t => `<p style="margin:6px 0">${t}</p>`).join("")}</div>`;
+}
+
 function problems(k) {
   const list = (k.problem || "").split(",").map(s => s.trim()).filter(Boolean).map(c => PROBLEMS[c] || c);
   const seen = ms(k.last_seen);
@@ -236,11 +272,11 @@ function problems(k) {
 
 function render() {
   if (!kids.length) {
-    app.innerHTML = `<div class="card center"><h2>עוד אין טלפונים מחוברים</h2>
+    app.innerHTML = ownerTips() + `<div class="card center"><h2>עוד אין טלפונים מחוברים</h2>
       <p>לוחצים "➕ חבר טלפון" למעלה, ובטלפון שרוצים לשמור עליו לוחצים "🔗 חבר..." ומקלידים את הקוד.</p></div>`;
     return;
   }
-  app.innerHTML = `<div class="grid">${kids.map(card).join("")}</div>`;
+  app.innerHTML = ownerTips() + `<div class="grid">${kids.map(card).join("")}</div>`;
   app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id, b.dataset.arg));
 }
 
@@ -441,14 +477,23 @@ function showReport(k) {
 // ---------- כפתורים למעלה ----------
 $("#btnRefresh").onclick = () => load();
 $("#btnLogout").onclick = async () => {
-  if (!confirm("לנתק את המחשב הזה? כדי לחזור צריך קוד חדש מהטלפון.")) return;
+  if (isOwner()) {
+    if (!confirm("זהירות: מכאן מנהלים את המשפחה. אם תתנתק, תאבד את השליטה בטלפונים של הילדים, אלא אם חיברת מכשיר נוסף. להתנתק?")) return;
+  } else if (!confirm("לנתק את המחשב הזה? כדי לחזור צריך קוד חדש מהטלפון.")) return;
   try { await rpc("parent_device_remove", {p_device: null}); } catch (e) {}
-  saveSession(null); showConnect();
+  saveSession(null); localStorage.removeItem("eg_owner"); showConnect();
+};
+$("#btnBackup").onclick = async () => {
+  try {
+    const code = await rpc("create_device_code");
+    dialog("🔗 חיבור מכשיר נוסף", `<p>במכשיר הנוסף (טלפון של בן או בת הזוג, או מחשב): פותחים בדפדפן את <b dir="ltr">eyeguard-lyart.vercel.app/control</b>, ובחלק "יש לך קוד חיבור?" מקלידים:</p>
+      <div class="bigcode">${esc(code)}</div><p class="muted">הקוד תקף ל-10 דקות. משם יהיה אפשר לשלוט באותם טלפונים.</p>`, []);
+  } catch (e) { toast(friendly(e)); }
 };
 $("#btnPair").onclick = async () => {
   try {
     const code = await rpc("create_pair_code");
-    dialog("➕ חיבור טלפון", `<p>בטלפון שרוצים לשמור עליו: פותחים את Eye Guard, מקישים את הסיסמה שלו (אם יש), לוחצים "🔗 חבר..." ומקלידים:</p>
+    dialog("➕ חיבור טלפון", `<p>בטלפון של הילד (אנדרואיד):</p><ol style="text-align:right"><li>אם עוד אין בו Eye Guard: מורידים מ-<b dir="ltr">eyeguard-lyart.vercel.app/download</b>, מתקינים, ובשאלה "מי ישתמש" בוחרים <b>זה הטלפון של ילד</b>.</li><li>מקישים את הסיסמה שלו (אם יש), לוחצים "🔗 חבר..." ומקלידים:</li></ol>
       <div class="bigcode">${esc(code)}</div><p class="muted">הקוד תקף ל-15 דקות. אחרי החיבור לוחצים "🔄 רענן".</p>`, []);
   } catch (e) { toast(friendly(e)); }
 };
