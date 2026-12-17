@@ -23,30 +23,24 @@
   .err{color:#b3261e;font-weight:600;margin-top:8px}
   ol{padding-inline-start:22px;margin:0}
   ol li{margin:8px 0}
-  #done{display:none}
+  #done,#lock{display:none}
 </style>
 </head>
 <body>
 <header><a href="./">🛡 Eye Guard</a></header>
 <main>
   <h1>סינון אתרים לאייפון</h1>
-  <p class="muted">קובץ הגדרות קטן שמתקינים באייפון. מאותו רגע האייפון משתמש בשרת סינון, ואתרים לא ראויים נחסמים בכל האפליקציות ובכל הדפדפנים. אי אפשר להסיר אותו בלי הסיסמה שקובעים כאן.</p>
+  <p class="muted">קובץ הגדרות קטן שמתקינים באייפון. מאותו רגע האייפון משתמש בשרת סינון, ואתרים לא ראויים נחסמים בכל האפליקציות ובכל הדפדפנים. כדי שבעל האייפון לא יוכל להסיר אותו, נועלים אותו בעזרת "זמן מסך" (שלב 3).</p>
 
   <div class="card">
     <h2>1. בוחרים ומורידים</h2>
-    <div class="warn">את זה עושים <b>באייפון שרוצים להגן עליו</b>, בדפדפן Safari. את הסיסמה מקליד מי ששומר (הורה, או מי שאחראי), ולא בעל האייפון.</div>
+    <div class="warn">את זה עושים <b>באייפון שרוצים להגן עליו</b>, בדפדפן Safari.</div>
     <label for="level">רמת סינון</label>
     <select id="level">
       <option value="family" selected>מחמירה: עירום, חיפוש בטוח, יוטיוב מוגבל, חסימת VPN</option>
       <option value="adult">בסיסית: עירום וחיפוש בטוח (יוטיוב רגיל)</option>
     </select>
-    <label for="p1">סיסמה להסרה (לפחות 4 תווים)</label>
-    <input id="p1" type="password" autocomplete="new-password">
-    <label for="p2">שוב, לאימות</label>
-    <input id="p2" type="password" autocomplete="new-password">
-    <div id="msg" class="err"></div>
     <button id="go">⬇ הורד את קובץ הסינון</button>
-    <p class="muted">הסיסמה נשמרת רק בתוך הקובץ שבאייפון. היא לא נשלחת לשום מקום. שומרים אותה במקום בטוח.</p>
   </div>
 
   <div class="card" id="done">
@@ -55,15 +49,27 @@
       <li>אם מופיעה השאלה "האתר מנסה להוריד פרופיל תצורה" לוחצים <b>"אפשר"</b>, ואז <b>"סגור"</b>.</li>
       <li>פותחים <b>הגדרות</b>. למעלה מופיע <b>"הורד פרופיל"</b> (Profile Downloaded). לוחצים עליו.<br>
         <span class="muted">אם לא מופיע: הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard.</span></li>
-      <li>לוחצים <b>"התקן"</b>, מקישים את קוד הנעילה של האייפון, ושוב <b>"התקן"</b>.</li>
+      <li>לוחצים <b>"התקנה"</b>, מקישים את קוד הנעילה של האייפון, ושוב <b>"התקנה"</b>, ואז <b>"סיום"</b>. הכיתוב "לא חתום" רגיל.</li>
       <li>בודקים: הגדרות ← כללי ← ניהול VPN ומכשיר. צריך להופיע "Eye Guard - סינון".</li>
     </ol>
-    <div class="warn">לחיזוק: מגדירים גם "זמן מסך" עם קוד שבעל האייפון לא יודע (ההסבר <a href="./#iphone">בעמוד הראשי</a>). לסינון הזה אין שליטה מרחוק; כדי לשנות רמה מסירים עם הסיסמה ומתקינים מחדש.</div>
+    </div>
+
+  <div class="card" id="lock">
+    <h2>3. נועלים, כדי שאי אפשר יהיה להסיר</h2>
+    <p class="muted" style="margin-top:0">אפל לא מאפשרת סיסמת הסרה באייפון רגיל, לכן נועלים עם "זמן מסך". את הקוד מקליד מי ששומר (הורה או אדם אחראי), ולא בעל האייפון.</p>
+    <ol>
+      <li>הגדרות ← <b>זמן מסך</b> ← מפעילים אותו.</li>
+      <li>לוחצים <b>"נעילת הגדרות זמן מסך"</b> (או "השתמש בקוד זמן מסך") וקובעים קוד של 4 ספרות. שומרים אותו במקום בטוח.</li>
+      <li>נכנסים ל<b>"הגבלות תוכן ופרטיות"</b> ומפעילים את המתג.</li>
+      <li>שם, תחת "אפשר שינויים", בוחרים <b>"שינויים בקוד"</b> ← "אל תאפשר", ו<b>"שינויים בחשבון"</b> ← "אל תאפשר".</li>
+      <li>בודקים: הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard ← "הסר פרופיל". אם האייפון מבקש את קוד זמן המסך, הנעילה עובדת. לוחצים "ביטול".</li>
+    </ol>
+    <div class="warn">יש להורה אייפון? אפשר לנהל את "זמן מסך" של הילד מרחוק, מהטלפון של ההורה, דרך "שיתוף משפחתי".</div>
   </div>
 
   <div class="card">
     <h2>איך מסירים?</h2>
-    <p class="muted" style="margin:0">הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard - סינון ← "הסר פרופיל" ← מקישים את הסיסמה שנקבעה כאן.</p>
+    <p class="muted" style="margin:0">הגדרות ← כללי ← ניהול VPN ומכשיר ← Eye Guard - סינון ← "הסר פרופיל" ← מקישים את קוד זמן המסך (אם נעלתם).</p>
   </div>
 </main>
 <script>
@@ -79,8 +85,8 @@ function uuid() {
 }
 const xml = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
 
-function profile(level, password) {
-  const id = uuid(), dnsId = uuid(), pwId = uuid();
+function profile(level) {
+  const id = uuid(), dnsId = uuid();
   const name = level === "family" ? "מחמירה" : "בסיסית";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -100,16 +106,8 @@ function profile(level, password) {
       <key>PayloadUUID</key><string>${dnsId}</string>
       <key>PayloadVersion</key><integer>1</integer>
     </dict>
-    <dict>
-      <key>PayloadDisplayName</key><string>Eye Guard - סיסמה להסרה</string>
-      <key>PayloadIdentifier</key><string>app.eyeguard.password.${pwId}</string>
-      <key>PayloadType</key><string>com.apple.profileRemovalPassword</string>
-      <key>PayloadUUID</key><string>${pwId}</string>
-      <key>PayloadVersion</key><integer>1</integer>
-      <key>RemovalPassword</key><string>${xml(password)}</string>
-    </dict>
   </array>
-  <key>PayloadDescription</key><string>סינון אתרים לא ראויים (רמה ${name}). הסרה רק עם סיסמה.</string>
+  <key>PayloadDescription</key><string>סינון אתרים לא ראויים (רמה ${name}).</string>
   <key>PayloadDisplayName</key><string>Eye Guard - סינון</string>
   <key>PayloadIdentifier</key><string>app.eyeguard.profile.${id}</string>
   <key>PayloadOrganization</key><string>Eye Guard</string>
@@ -123,17 +121,12 @@ function profile(level, password) {
 }
 
 document.getElementById("go").onclick = () => {
-  const p1 = document.getElementById("p1").value, p2 = document.getElementById("p2").value;
-  const msg = document.getElementById("msg");
-  if (p1.length < 4) { msg.textContent = "הסיסמה צריכה להיות לפחות 4 תווים."; return; }
-  if (p1 !== p2) { msg.textContent = "הסיסמאות לא זהות."; return; }
-  msg.textContent = "";
-  const blob = new Blob([profile(document.getElementById("level").value, p1)], { type: "application/x-apple-aspen-config" });
+  const blob = new Blob([profile(document.getElementById("level").value)], { type: "application/x-apple-aspen-config" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "EyeGuard-iPhone.mobileconfig";
   document.body.appendChild(a); a.click(); a.remove();
-  document.getElementById("p1").value = document.getElementById("p2").value = "";
   document.getElementById("done").style.display = "block";
+  document.getElementById("lock").style.display = "block";
   document.getElementById("done").scrollIntoView({ behavior: "smooth" });
 };
 </script>
