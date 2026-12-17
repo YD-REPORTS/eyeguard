@@ -53,6 +53,7 @@
       <li>בודקים: הגדרות ← כללי ← ניהול VPN ומכשיר. צריך להופיע "Eye Guard - סינון".</li>
       <li>אם יש שם שורה בשם <b>DNS</b>, לוחצים עליה ובוחרים <b>Eye Guard</b>.</li>
       <li>מפעילים "מצב טיסה" ומכבים, וסוגרים את Safari לגמרי. בודקים: אתר למבוגרים לא אמור להיפתח.</li>
+      <li>במסך הבית נוסף אייקון של <b>Eye Guard</b>. דרכו מגיעים לעזרה, להוראות ולשליטה במכשירי המשפחה.</li>
     </ol>
     </div>
 
@@ -85,10 +86,16 @@ function uuid() {
   const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
   return (h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)).toUpperCase();
 }
+let ICON = "";
+fetch("apple-touch-icon.png").then(r => r.arrayBuffer()).then(b => {
+  let s = ""; const u = new Uint8Array(b);
+  for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+  ICON = btoa(s);
+}).catch(() => {});
 const xml = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
 
 function profile(level) {
-  const id = uuid(), dnsId = uuid();
+  const id = uuid(), dnsId = uuid(), clipId = uuid();
   const name = level === "family" ? "מחמירה" : "בסיסית";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -107,6 +114,18 @@ function profile(level) {
       <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
       <key>PayloadUUID</key><string>${dnsId}</string>
       <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+    <dict>
+      <key>FullScreen</key><true/>
+${ICON ? `      <key>Icon</key><data>${ICON}</data>\n` : ""}      <key>IsRemovable</key><true/>
+      <key>Label</key><string>Eye Guard</string>
+      <key>PayloadDisplayName</key><string>Eye Guard - אייקון במסך הבית</string>
+      <key>PayloadIdentifier</key><string>app.eyeguard.clip.${clipId}</string>
+      <key>PayloadType</key><string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key><string>${clipId}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>Precomposed</key><true/>
+      <key>URL</key><string>${location.origin}/app</string>
     </dict>
   </array>
   <key>PayloadDescription</key><string>סינון אתרים לא ראויים (רמה ${name}).</string>
