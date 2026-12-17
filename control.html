@@ -198,16 +198,33 @@ async function load(quiet) {
   }
 }
 
+// בחירת שעות ודקות (כמו טיימר)
+function hmPicker(h0, title = "כמה זמן", note = "") {
+  return `<div class="field">${title}<div style="display:flex;gap:10px;margin-top:4px"><label style="flex:1">שעות<select id="hh">${Array.from({length: 13}, (_, i) => `<option value="${i}" ${i === h0 ? "selected" : ""}>${i}</option>`).join("")}</select></label><label style="flex:1">דקות<select id="mi">${Array.from({length: 12}, (_, i) => `<option value="${i * 5}">${String(i * 5).padStart(2, "0")}</option>`).join("")}</select></label></div>${note ? `<span class="muted">${note}</span>` : ""}</div>`;
+}
+function hmValue(form) { return +form.querySelector("#hh").value * 60 + +form.querySelector("#mi").value; }
+
 // "45 דקות ביום" או "2:30 שעות ביום"
 function perDay(m) { return m < 60 ? m + " דקות ביום" : Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0") + " שעות ביום"; }
 
-// טלפון שכובה לשבת: לא מתריעים משישי ועד ראשון ב-8 בבוקר, אם הוא התנתק ביום שישי או אחר כך
+// יום מנוחה: שבת או יום טוב (לוח ישראל): ראש השנה, יום כיפור, סוכות, שמיני עצרת, פסח (ראשון ושביעי), שבועות
+const HEB = new Intl.DateTimeFormat("en-u-ca-hebrew", {month: "long", day: "numeric"});
+function restDay(dt) {
+  if (dt.getDay() === 6) return true;
+  const p = HEB.formatToParts(dt), m = p.find(x => x.type === "month").value, d = +p.find(x => x.type === "day").value;
+  return (m === "Tishri" && [1, 2, 10, 15, 22].includes(d)) || (m === "Nisan" && (d === 15 || d === 21)) || (m === "Sivan" && d === 6);
+}
+
+// טלפון שכובה לשבת או לחג: לא מתריעים מערב שבת/חג ועד 8 בבוקר שאחרי, אם הוא התנתק בערב שבת/חג או אחר כך
 function shabbatQuiet(now, last) {
-  const d = new Date(now), w = d.getDay();
-  const back = w === 5 ? 0 : w === 6 ? 1 : (w === 0 && d.getHours() < 8) ? 2 : -1;
-  if (back < 0) return false;
-  const fri = new Date(d.getFullYear(), d.getMonth(), d.getDate() - back);
-  return last >= fri.getTime();
+  const n = new Date(now), day = off => new Date(n.getFullYear(), n.getMonth(), n.getDate() + off, 12);
+  let s = 0;
+  if (!restDay(day(0)) && !restDay(day(1))) {
+    if (n.getHours() < 8 && restDay(day(-1))) s = -1; else return false;
+  }
+  if (restDay(day(s))) { while (restDay(day(s - 1))) s--; s--; }
+  const start = day(s); start.setHours(0);
+  return last >= start.getTime();
 }
 
 function problems(k) {
@@ -341,9 +358,14 @@ async function act(what, id, arg) {
       return save(() => setChild(k, {gambling: !k.gambling}));
     case "answer": {
       const r = (k.requests || []).find(x => x.p === arg);
-      const m = await choose(`${name} מבקש לפתוח את ${r?.l || arg}`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120],
-        ["עד סוף היום", minutesToMidnight()], ["❌ לא מאשר", -1]]);
+      let m = await choose(`${name} מבקש לפתוח את ${r?.l || arg}`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120],
+        ["עד סוף היום", minutesToMidnight()], ["⏱ אחר: לבחור שעות ודקות", -2], ["❌ לא מאשר", -1]]);
       if (m === null) return;
+      if (m === -2) {
+        const c = await dialog(`${name} מבקש לפתוח את ${r?.l || arg}`, hmPicker(0), [{label: "אישור", cls: "main"}]);
+        if (!c) return;
+        m = hmValue(c.form) || -1;
+      }
       return save(() => rpc("parent_answer", {p_child: id, p_pkg: arg, p_minutes: m < 0 ? 0 : m}), "✅ התשובה נשלחה.");
     }
     case "ack": return save(() => rpc("parent_ack_app", {p_child: id, p_pkg: arg}), "✅ אושר.");
@@ -361,10 +383,10 @@ async function act(what, id, arg) {
       if (!apps.length) return toast("הטלפון עוד לא שלח את רשימת האפליקציות שלו. נסה שוב בעוד כמה דקות.");
       const r = await dialog(`הגבלת זמן אצל ${name}`,
         `<label class="field">אפליקציה<select id="ap">${apps.map((a, i) => `<option value="${i}">${esc(a.l || a.p)}</option>`).join("")}</select></label>
-         <div class="field">כמה זמן ביום<div style="display:flex;gap:10px;margin-top:4px"><label style="flex:1">שעות<select id="hh">${Array.from({length: 13}, (_, i) => `<option value="${i}" ${i === 1 ? "selected" : ""}>${i}</option>`).join("")}</select></label><label style="flex:1">דקות<select id="mi">${Array.from({length: 12}, (_, i) => `<option value="${i * 5}">${String(i * 5).padStart(2, "0")}</option>`).join("")}</select></label></div><span class="muted">0 שעות ו-0 דקות = חסימה מלאה</span></div>`,
+         ${hmPicker(1, "כמה זמן ביום", "0 שעות ו-0 דקות = חסימה מלאה")}`,
         [{label: "שמור", cls: "main"}]);
       if (!r) return;
-      const a = apps[+r.form.querySelector("#ap").value], m = +r.form.querySelector("#hh").value * 60 + +r.form.querySelector("#mi").value;
+      const a = apps[+r.form.querySelector("#ap").value], m = hmValue(r.form);
       const list = (k.limits || []).filter(l => l.p !== a.p).concat([{p: a.p, l: a.l, m}]);
       return save(() => rpc("parent_set_limits", {p_child: id, p_limits: list}));
     }
@@ -393,7 +415,10 @@ async function act(what, id, arg) {
 }
 
 async function pickMinutes(label) {
-  return choose(`כמה זמן ביום ל-${label}?`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120]]);
+  const m = await choose(`כמה זמן ביום ל-${label}?`, [["15 דקות", 15], ["30 דקות", 30], ["שעה", 60], ["שעתיים", 120], ["⏱ אחר: לבחור שעות ודקות", -2]]);
+  if (m !== -2) return m;
+  const c = await dialog(`כמה זמן ביום ל-${label}?`, hmPicker(1, "כמה זמן ביום", "0 שעות ו-0 דקות = חסימה מלאה"), [{label: "אישור", cls: "main"}]);
+  return c ? hmValue(c.form) : null;
 }
 
 function showReport(k) {
