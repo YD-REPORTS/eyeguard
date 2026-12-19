@@ -42,6 +42,7 @@
   <a class="tile" href="iphone"><div class="ic">🛡</div><div class="t"><b>סינון לאייפון</b><span>התקנה, נעילה עם "זמן מסך" והסרה</span></div></a>
   <a class="tile" href="./#iphone"><div class="ic">⏳</div><div class="t"><b>"זמן מסך" של אפל</b><span>חסימת אפליקציות, הגבלות זמן ומניעת עקיפה</span></div></a>
   <a class="tile" href="./#faq"><div class="ic">❓</div><div class="t"><b>שאלות נפוצות</b><span>תשובות לשאלות של כולם</span></div></a>
+  <a class="tile" href="#" onclick="event.preventDefault();window.EGChat&&EGChat.open()"><div class="ic">🤖</div><div class="t"><b>לשאול את הבוט</b><span>תשובה מיידית, גם עם צילום מסך</span></div></a>
   <a class="tile" href="https://wa.me/972557767232"><div class="ic">💬</div><div class="t"><b>עזרה בוואטסאפ</b><span>נתקעת? כתוב לנו</span></div></a>
   <a class="tile" href="#" id="invite"><div class="ic">📤</div><div class="t"><b>הזמן חבר</b><span>לשלוח קישור להורדה</span></div></a>
   <a class="tile" href="support"><div class="ic">💙</div><div class="t"><b>לתמוך ב-Eye Guard</b><span>הפרויקט חינמי ונעשה בהתנדבות</span></div></a>
@@ -60,5 +61,6 @@ document.getElementById("invite").onclick = e => {
   else location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
 };
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>
