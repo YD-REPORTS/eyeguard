@@ -36,7 +36,7 @@ a{color:inherit}
 .top nav{display:flex;align-items:center;gap:18px;font-size:.95rem}
 .top nav a.link{text-decoration:none;opacity:.85}
 .top nav a.link:hover{opacity:1}
-@media (max-width:640px){.top nav a.link{display:none}}
+@media (max-width:640px){.top nav a.link{display:none}.top nav a.link.don{display:inline;opacity:1;font-size:.9rem}.top nav{gap:12px}}
 .pill{background:#fff;color:var(--brand-d);font-weight:700;text-decoration:none;padding:7px 16px;border-radius:999px;font-size:.92rem}
 
 /* hero */
@@ -182,11 +182,10 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.svg" alt=""> Eye Guard</a>
     <nav>
-      <a class="link" href="#devices">לאיזה מכשיר</a>
       <a class="link" href="#features">מה היא עושה</a>
       <a class="link" href="#install">התקנה</a>
       <a class="link" href="#faq">שאלות</a>
-      <a class="link" href="support">💙 לתמוך</a>
+      <a class="link don" href="support">💙 לתרומות</a>
       <a class="pill" href="download">הורדה</a>
     </nav>
   </div>
