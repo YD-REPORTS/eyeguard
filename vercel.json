@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/download", "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPad|iPod).*" }], "destination": "/iphone", "permanent": false },
-    { "source": "/download", "has": [{ "type": "header", "key": "user-agent", "value": ".*Android.*" }], "destination": "/EyeGuard-3.0.apk", "permanent": false },
+    { "source": "/download", "has": [{ "type": "header", "key": "user-agent", "value": ".*Android.*" }], "destination": "/EyeGuard-3.1.apk", "permanent": false },
     { "source": "/download", "destination": "/", "permanent": false }
   ]
 }

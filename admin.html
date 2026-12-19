@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eye Guard - ניהול</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--blue:#1f5fa8;--dark:#123f73;--bg:#f2f5fa;--line:#dce4ef;--muted:#5d6b7a;--red:#b3261e;--green:#1e8449;--amber:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#17202c;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
+  header{background:var(--dark);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+  header b{flex:1;font-size:18px}
+  header button{width:auto;margin:0;padding:6px 12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);font-size:14px}
+  main{max-width:900px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+  h2{font-size:18px;margin:0 0 10px;color:var(--dark)}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--blue);color:#fff;padding:12px 16px;cursor:pointer;width:100%;margin-top:12px}
+  input{font:inherit;width:100%;padding:11px 12px;border:1px solid #c5d0dc;border-radius:10px}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .num{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .num b{display:block;font-size:30px;color:var(--dark)}
+  .num span{color:var(--muted);font-size:14px}
+  .chips span{display:inline-block;background:#e8f0fa;color:var(--blue);border-radius:20px;padding:2px 10px;margin:3px;font-size:14px}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:90px;direction:ltr;margin-top:8px}
+  .bars div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .fb{border-top:1px solid var(--line);padding:12px 0}
+  .fb:first-of-type{border-top:0}
+  .fb .sum{font-weight:700}
+  .fb .body{background:#f6f8fb;border-radius:10px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+  .fb .fix{color:#24452f;background:#eaf6ee;border-radius:10px;padding:8px 10px;margin:6px 0}
+  .fb .meta{color:var(--muted);font-size:13px}
+  .fb .act button{width:auto;margin:6px 0 0 6px;padding:6px 12px;font-size:14px;background:#e8f0fa;color:var(--blue)}
+  .tag{display:inline-block;border-radius:8px;padding:0 8px;font-size:13px;font-weight:700;margin-inline-end:6px}
+  .t-bug{background:#fdecea;color:var(--red)} .t-confusion{background:#fff4dd;color:var(--amber)}
+  .t-idea{background:#e8f0fa;color:var(--blue)} .t-other{background:#eee;color:#555}
+  .muted{color:var(--muted);font-size:14px}
+  .err{color:var(--red);font-weight:600;margin-top:8px}
+  #app{display:none}
+  details summary{cursor:pointer;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><b>🛡 Eye Guard - ניהול</b><button id="out" type="button" style="display:none">יציאה</button></header>
+<main>
+  <div class="card" id="login">
+    <h2>כניסה</h2>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="סיסמת ניהול">
+    <button id="go" type="button">כניסה</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="app">
+    <div class="nums" id="nums"></div>
+    <div class="card"><h2>📈 התקנות חדשות ב-60 הימים האחרונים</h2><div class="bars" id="bars"></div><div class="muted" id="barsNote"></div></div>
+    <div class="card"><h2>👥 מי משתמש</h2><div class="chips" id="purpose"></div>
+      <h2 style="margin-top:12px">📦 גרסאות</h2><div class="chips" id="versions"></div>
+      <h2 style="margin-top:12px">🌐 שפות</h2><div class="chips" id="langs"></div>
+      <p class="muted">הספירה אנונימית: בלי שמות ובלי פרטים. מתחילה מגרסה 3.1 (מי שעוד לא עדכן לא נספר).</p></div>
+    <div class="card"><h2>🐞 בעיות אמיתיות</h2><div id="f-bug"></div></div>
+    <div class="card"><h2>💡 הצעות לשיפור</h2><div id="f-idea"></div></div>
+    <div class="card"><h2>❓ אי-הבנות (כדאי לשפר הסבר)</h2><div id="f-confusion"></div></div>
+    <div class="card"><h2>📁 אחר / טופל</h2><div id="f-other"></div></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PURPOSE = { adult: "🛡 רק אני", parent: "🏠 רק הילדים", both: "🛡🏠 כולם", child: "🧒 טלפון של ילד", "?": "לא ידוע" };
+const TYPE = { bug: "בעיה", confusion: "אי-הבנה", idea: "הצעה", other: "אחר" };
+let pw = sessionStorage.getItem("eg_admin") || "";
+
+async function call(extra) {
+  const r = await fetch("/api/admin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: pw, ...extra }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || r.status), { code: j.error, status: r.status });
+  return j;
+}
+
+function chips(el, obj, names) {
+  const e = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+  $(el).innerHTML = e.length ? e.map(([k, n]) => `<span>${esc(names ? (names[k] || k) : k)}: <b>${n}</b></span>`).join("") : '<span class="muted">עוד אין נתונים</span>';
+}
+
+function render(d) {
+  const s = d.stats || {};
+  $("nums").innerHTML = [
+    [s.installs, "התקנות (סה\"כ)"], [s.active_7d, "פעילים השבוע"], [s.active_30d, "פעילים החודש"],
+    [s.new_7d, "חדשים השבוע"], [s.children, "טלפונים של ילדים מחוברים"], [s.feedback_new, "דיווחים חדשים"],
+  ].map(([n, t]) => `<div class="num"><b>${n ?? 0}</b><span>${t}</span></div>`).join("");
+  chips("purpose", s.by_purpose, PURPOSE); chips("versions", s.by_version); chips("langs", s.by_lang);
+  const days = s.per_day || [], max = Math.max(1, ...days.map(x => x.n));
+  $("bars").innerHTML = days.map(x => `<div title="${esc(x.day)}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%"></div>`).join("");
+  $("barsNote").textContent = days.length ? "" : "עוד אין התקנות לספור.";
+  const groups = { bug: [], idea: [], confusion: [], other: [] };
+  for (const f of d.feedback || []) {
+    const t = f.status === "done" || f.status === "hidden" ? "other" : (f.triage?.type || (f.kind === "idea" ? "idea" : "bug"));
+    (groups[t] || groups.other).push(f);
+  }
+  for (const [k, list] of Object.entries(groups)) {
+    $("f-" + k).innerHTML = list.length ? list.map(item).join("") : '<div class="muted">אין כרגע.</div>';
+  }
+  if (d.waiting) $("f-bug").insertAdjacentHTML("afterbegin", `<p class="muted">עוד ${d.waiting} דיווחים מחכים לבדיקה. רעננו את הדף כדי לבדוק אותם.</p>`);
+}
+
+function item(f) {
+  const t = f.triage || {}, i = f.info || {};
+  const when = new Date(f.created_at).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
+  const meta = [i.model, i.android && ("Android " + i.android), i.version && ("Eye Guard " + i.version), PURPOSE[i.purpose] || i.purpose, i.problems && ("חסר: " + i.problems)].filter(Boolean).join(" · ");
+  return `<div class="fb">
+    <div>${t.type ? `<span class="tag t-${esc(t.type)}">${TYPE[t.type] || esc(t.type)}</span>` : '<span class="tag t-other">עוד לא נבדק</span>'}
+      <span class="sum">${esc(t.summary || (f.kind === "idea" ? "הצעה" : "בעיה"))}</span>${f.status === "done" ? ' <span class="tag t-idea">✔ טופל</span>' : ""}</div>
+    <div class="body">${esc(f.body)}</div>
+    ${t.fix ? `<div class="fix">🛠 ${esc(t.fix)}</div>` : ""}
+    <div class="meta">${esc(when)} · ${esc(meta)}</div>
+    <details><summary>כל הפרטים הטכניים</summary><div class="meta" dir="ltr" style="text-align:left">${esc(JSON.stringify(i))}</div></details>
+    <div class="act">${f.status === "done" ? `<button data-id="${f.id}" data-s="new">↩ להחזיר</button>` : `<button data-id="${f.id}" data-s="done">✔ טופל</button><button data-id="${f.id}" data-s="hidden">הסתר</button>`}</div>
+  </div>`;
+}
+
+async function load() {
+  $("err").textContent = "";
+  $("go").disabled = true; $("go").textContent = "טוען… (בדיקת דיווחים חדשים יכולה לקחת כמה שניות)";
+  try {
+    const d = await call({ action: "overview" });
+    sessionStorage.setItem("eg_admin", pw);
+    $("login").style.display = "none"; $("app").style.display = "block"; $("out").style.display = "";
+    render(d);
+  } catch (e) {
+    $("login").style.display = ""; $("app").style.display = "none";
+    $("err").textContent = e.code === "password" ? "סיסמה שגויה." : e.code === "locked" ? "יותר מדי ניסיונות. נסו שוב בעוד 15 דקות."
+      : e.code === "no_supabase_key" ? "חסר המפתח של Supabase בהגדרות של Vercel." : "משהו השתבש (" + e.message + ").";
+    if (e.code === "password") sessionStorage.removeItem("eg_admin");
+  }
+  $("go").disabled = false; $("go").textContent = "כניסה";
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  b.disabled = true;
+  try { await call({ action: "status", id: b.dataset.id, status: b.dataset.s }); await load(); } catch (err) { b.disabled = false; alert("לא נשמר"); }
+});
+$("go").onclick = () => { pw = $("pw").value; load(); };
+$("pw").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+$("out").onclick = () => { sessionStorage.removeItem("eg_admin"); location.reload(); };
+if (pw) load();
+</script>
+</body>
+</html>

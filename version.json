@@ -1,11 +1,11 @@
 {
-  "code": 24,
-  "name": "3.0",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.0.apk",
+  "code": 25,
+  "name": "3.1",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.1.apk",
   "notes": {
-    "he": "שינוי: \"שחרר את ההגנה לגמרי\" מבטל עכשיו הכול במכה אחת, גם הגבלות זמן נעולות, בלי לחכות שייגמרו.",
-    "en": "Change: \"Release protection completely\" now cancels everything at once, including locked time limits, without waiting for them to end.",
-    "ru": "Изменение: «Полностью снять защиту» теперь отменяет всё сразу, включая заблокированные ограничения времени, не дожидаясь их окончания.",
-    "ar": "تغيير: \"تحرير الحماية بالكامل\" يلغي الآن كل شيء دفعة واحدة، بما في ذلك حدود الوقت المقفلة، دون انتظار انتهائها."
+    "he": "חדש: כפתור \"🐞 דיווח על בעיה או הצעה לשיפור\" בתחתית המסך הראשי. בנוסף, ספירה אנונימית של מספר המשתמשים (בלי שום פרט מזהה).",
+    "en": "New: a \"🐞 Report a problem or suggest an improvement\" button at the bottom of the main screen. Also an anonymous user count (no identifying details).",
+    "ru": "Новое: кнопка «🐞 Сообщить о проблеме или предложить улучшение» внизу главного экрана. Также анонимный подсчёт пользователей (без личных данных).",
+    "ar": "جديد: زر \"🐞 أبلغ عن مشكلة أو اقترح تحسينًا\" في أسفل الشاشة الرئيسية. وأيضًا عدّ مجهول للمستخدمين (بدون أي تفاصيل تعريفية)."
   }
 }
