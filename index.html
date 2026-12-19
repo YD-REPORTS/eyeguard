@@ -163,6 +163,13 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--h2)}
 details[open] summary::after{content:"−"}
 details p{margin:8px 0 0;color:var(--muted)}
+.fold-h{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fold-h::after{content:"▾ פתח";font-size:.85rem;font-weight:600;color:var(--h2);white-space:nowrap;flex:none}
+.steps>li.open .fold-h::after{content:"▴ סגור"}
+.steps>li:not(.open) .fold-b{display:none}
+.steps>li:not(.open){padding-bottom:12px}
+.fold-more{display:inline-block;margin-top:10px;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--h2);cursor:pointer}
+.parent:not(.open) .fold-b{display:none}
 
 /* final cta */
 .final{margin:48px 0 0;background:linear-gradient(160deg,var(--brand),var(--brand-d));color:#fff;padding:40px 0;text-align:center}
@@ -349,7 +356,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
       <div class="lv lv-add"><div class="lv-n">+</div><div><h3>הימורים</h3>
         <p>תוספת שאפשר להדליק בכל רמה: קזינו, פוקר, הימורי ספורט ולוטו.</p></div></div>
     </div>
-    <div class="parent">
+    <div class="parent fold">
       <h3>👨‍👩‍👧 להורים</h3>
       <p>מגדירים את הטלפון כ"טלפון של ילד", עם שם וסיסמת הורה. רוצים לתת לילד שעה ביוטיוב?
         מורידים לו רמה לזמן שבוחרים: חצי שעה, שעה, עד סוף היום או שבוע. בסוף הזמן הרמה <b>חוזרת לבד</b>.</p>
@@ -723,6 +730,28 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
         location.href = 'https://wa.me/?text=' + encodeURIComponent(full);
       }
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  // Install steps: show the titles only; tap a title to open its text.
+  document.querySelectorAll('#install .steps>li').forEach(function(li){
+    var h=li.querySelector('h3'); if(!h) return;
+    var b=document.createElement('div'); b.className='fold-b';
+    while(h.nextSibling) b.appendChild(h.nextSibling);
+    li.appendChild(b); var s=document.createElement('span'); while(h.firstChild) s.appendChild(h.firstChild); h.appendChild(s); h.className+=' fold-h'; h.setAttribute('role','button'); h.tabIndex=0;
+    var t=function(){li.classList.toggle('open');}; h.onclick=t;
+    h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};
+  });
+  // "For parents" box: first paragraph, then "read more".
+  document.querySelectorAll('.parent.fold').forEach(function(box){
+    var ps=box.querySelectorAll(':scope>p'); if(ps.length<2) return;
+    var b=document.createElement('div'); b.className='fold-b';
+    for(var i=1;i<ps.length;i++) b.appendChild(ps[i]);
+    var btn=document.createElement('button'); btn.type='button'; btn.className='fold-more'; btn.textContent='📖 להמשך קריאה ▾';
+    btn.onclick=function(){var o=box.classList.toggle('open'); btn.textContent=o?'▴ להסתיר':'📖 להמשך קריאה ▾';};
+    box.appendChild(b); box.appendChild(btn);
   });
 })();
 </script>
