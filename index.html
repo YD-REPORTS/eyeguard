@@ -6,7 +6,12 @@
 <title>Eye Guard – הורדה</title>
 <meta name="description" content="Eye Guard: אפליקציה חינמית לאנדרואיד שחוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות ומונעת ביטול של ההגנה בלי סיסמה. לא אוספת מידע על מה שעושים בטלפון.">
 <meta property="og:title" content="Eye Guard – הטלפון נקי, בלי מאמץ">
-<meta property="og:description" content="אפליקציה חינמית לאנדרואיד: חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא אוספת מידע על מה שעושים בטלפון.">
+<meta property="og:description" content="חינם לאנדרואיד, אייפון ומחשב: חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא אוספת מידע על מה שעושים בטלפון.">
+<meta property="og:image" content="https://eyeguard-lyart.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F5FA8">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -55,7 +60,11 @@ a{color:inherit}
 .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:700;font-size:1rem;padding:13px 20px}
 .btn:active{transform:translateY(1px)}
 .btn svg{width:22px;height:22px;flex:none}
-.meta{font-size:.9rem;opacity:.85;margin-top:14px}
+.meta{font-size:.9rem;opacity:.85;margin-top:14px;line-height:1.9}
+.hero .meta a{color:inherit}
+.is-and .cta-ios,.is-ios .cta-and,.is-ios .m-and,.alt-and,.alt-ios{display:none}
+.is-ios .alt-and,.is-and .alt-ios{display:inline}
+@media (max-width:600px){.hero .btn-main{flex:1 1 100%;justify-content:center;font-size:1.2rem;padding:17px}.hero p.lead{font-size:1.05rem;margin-bottom:20px}}
 
 /* phone mockup */
 .phone{justify-self:center;width:270px;border-radius:38px;background:#0b1220;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2b3a52;transform:rotate(-3deg)}
@@ -198,18 +207,19 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   </div>
 </div>
 
+<script>(function(){var u=navigator.userAgent,c=/Android/i.test(u)?"is-and":/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"is-ios":"";if(c)document.documentElement.classList.add(c)})()</script>
 <header class="hero">
   <div class="wrap">
     <div>
       <div class="badge">חינם · אנדרואיד · אייפון · מחשב Windows</div>
       <h1>הטלפון נקי.<br><span>בלי מאמץ.</span></h1>
-      <p class="lead">Eye Guard חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ולא נותנת לבטל את ההגנה בלי סיסמה. בלי פרסומות, בלי מנוי, ובלי לאסוף מידע על מה שאתם עושים בטלפון. ההגנה המלאה היא באנדרואיד; לאייפון ולמחשב Windows יש הגנה חלקית, <a href="#devices" style="color:inherit;text-decoration:underline">כאן רואים בדיוק מה מקבלים</a>.</p>
+      <p class="lead">חוסמת אתרים לא ראויים, מגבילה זמן לאפליקציות, ואי אפשר לבטל אותה בלי סיסמה. חינם, בלי פרסומות, ולא עוקבת אחריכם.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="EyeGuard-3.1.apk" download>
+        <a class="btn btn-main cta-and" href="EyeGuard-3.1.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
           הורדה לאנדרואיד
         </a>
-        <a class="btn btn-main" href="iphone">
+        <a class="btn btn-main cta-ios" href="iphone">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
           התקנה לאייפון
         </a>
@@ -218,7 +228,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
           שתף עם חבר
         </button>
       </div>
-      <div class="meta">גרסה <bdi>3.1</bdi> · <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה · <a href="#windows">🖥 יש גם למחשב Windows</a></div>
+      <div class="meta"><span class="m-and">גרסה <bdi>3.1</bdi> · <bdi dir="ltr">0.7 MB</bdi> · אנדרואיד 8 ומעלה<br></span>יש גם: <span class="alt-and"><a href="#install">🤖 אנדרואיד</a> · </span><span class="alt-ios"><a href="iphone">📱 אייפון</a> · </span><a href="#windows">🖥 מחשב Windows</a> · <a href="#devices">מה מקבלים בכל מכשיר</a></div>
     </div>
 
     <div class="phone" aria-hidden="true">
