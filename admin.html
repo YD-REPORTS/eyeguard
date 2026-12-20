@@ -61,6 +61,7 @@
     <div class="card"><h2>💡 הצעות לשיפור</h2><div id="f-idea"></div></div>
     <div class="card"><h2>❓ אי-הבנות (כדאי לשפר הסבר)</h2><div id="f-confusion"></div></div>
     <div class="card"><h2>📁 אחר / טופל</h2><div id="f-other"></div></div>
+    <details class="card" id="hidCard"><summary><b>🙈 מוסתרים (<span id="hidN">0</span>)</b></summary><div id="f-hidden"></div></details>
   </div>
 </main>
 <script>
@@ -92,14 +93,15 @@ function render(d) {
   const days = s.per_day || [], max = Math.max(1, ...days.map(x => x.n));
   $("bars").innerHTML = days.map(x => `<div title="${esc(x.day)}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%"></div>`).join("");
   $("barsNote").textContent = days.length ? "" : "עוד אין התקנות לספור.";
-  const groups = { bug: [], idea: [], confusion: [], other: [] };
+  const groups = { bug: [], idea: [], confusion: [], other: [], hidden: [] };
   for (const f of d.feedback || []) {
-    const t = f.status === "done" || f.status === "hidden" ? "other" : (f.triage?.type || (f.kind === "idea" ? "idea" : "bug"));
+    const t = f.status === "hidden" ? "hidden" : f.status === "done" ? "other" : (f.triage?.type || (f.kind === "idea" ? "idea" : "bug"));
     (groups[t] || groups.other).push(f);
   }
   for (const [k, list] of Object.entries(groups)) {
     $("f-" + k).innerHTML = list.length ? list.map(item).join("") : '<div class="muted">אין כרגע.</div>';
   }
+  $("hidN").textContent = groups.hidden.length;
   if (d.waiting) $("f-bug").insertAdjacentHTML("afterbegin", `<p class="muted">עוד ${d.waiting} דיווחים מחכים לבדיקה. רעננו את הדף כדי לבדוק אותם.</p>`);
 }
 
@@ -114,7 +116,7 @@ function item(f) {
     ${t.fix ? `<div class="fix">🛠 ${esc(t.fix)}</div>` : ""}
     <div class="meta">${esc(when)} · ${esc(meta)}</div>
     <details><summary>כל הפרטים הטכניים</summary><div class="meta" dir="ltr" style="text-align:left">${esc(JSON.stringify(i))}</div></details>
-    <div class="act">${f.status === "done" ? `<button data-id="${f.id}" data-s="new">↩ להחזיר</button>` : `<button data-id="${f.id}" data-s="done">✔ טופל</button><button data-id="${f.id}" data-s="hidden">הסתר</button>`}</div>
+    <div class="act">${f.status === "done" || f.status === "hidden" ? `<button data-id="${f.id}" data-s="new">↩ להחזיר</button>` : `<button data-id="${f.id}" data-s="done">✔ טופל</button><button data-id="${f.id}" data-s="hidden">הסתר</button>`}</div>
   </div>`;
 }
 
@@ -137,8 +139,10 @@ async function load() {
 
 document.addEventListener("click", async e => {
   const b = e.target.closest("button[data-id]"); if (!b) return;
-  b.disabled = true;
-  try { await call({ action: "status", id: b.dataset.id, status: b.dataset.s }); await load(); } catch (err) { b.disabled = false; alert("לא נשמר"); }
+  const card = b.closest(".fb"); b.disabled = true;
+  if (card) card.style.opacity = ".35";
+  try { await call({ action: "status", id: b.dataset.id, status: b.dataset.s }); if (card && b.dataset.s === "hidden") card.remove(); await load(); }
+  catch (err) { b.disabled = false; if (card) card.style.opacity = ""; alert("לא נשמר: " + (err.message || err)); }
 });
 $("go").onclick = () => { pw = $("pw").value; load(); };
 $("pw").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
