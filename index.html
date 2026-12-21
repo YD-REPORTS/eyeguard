@@ -192,6 +192,19 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
 /* סרטוני התקנה */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair .btn{justify-content:center;white-space:nowrap}
+@media (max-width:600px){.pair{flex:1 1 100%}.pair .btn{padding:13px 8px;gap:8px}}
+.askbot{display:block;margin:16px 0 0;padding:4px 0;background:none;border:0;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#videos{scroll-margin-top:40px}#videos h2,#videos .sub{text-align:center}
+.vids{display:flex;justify-content:center;gap:56px}.vids .vid{margin:0}
+.vtabs{display:none}
+@media (max-width:759px){
+  .vtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto 18px}
+  .vtabs button{border:2px solid #1f5fa8;border-radius:14px;padding:11px 6px;background:var(--card);color:var(--h2);font:inherit;font-weight:700;cursor:pointer}
+  .vtabs button[aria-pressed=true]{background:#1f5fa8;color:#fff}
+  [data-show=android] #video-iphone,[data-show=iphone] #video-android{display:none}
+}
 .vid{scroll-margin-top:74px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 28px;text-align:center}
 .vid video{width:min(300px,82vw);aspect-ratio:9/16;border-radius:22px;background:#0e3a6e;box-shadow:0 12px 32px rgba(15,40,80,.28)}
 .vid>b{font-size:1.15rem}
@@ -232,12 +245,16 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg>
           התקנה לאייפון
         </a>
+        <div class="pair"><a class="btn btn-ghost" href="#videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2l6 3.8-6 3.8z" fill="currentColor"/></svg>
+          סרטון התקנה
+        </a>
         <button class="btn btn-ghost js-share" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
           שתף עם חבר
-        </button>
+        </button></div>
       </div>
-      <div class="meta"><a class="cta-and" href="#video-android"><b>▶ לראות בסרטון איך מתקינים</b><br></a><a class="cta-ios" href="iphone#video-iphone"><b>▶ לראות בסרטון איך מתקינים</b><br></a></div>
+      <button class="askbot" type="button" onclick="EGChat.open()">💬 יש שאלה? לשאול את הצ'אטבוט</button>
       <div class="meta"><span class="m-and">גרסה <bdi>3.6</bdi> · <bdi dir="ltr">0.8 MB</bdi> · אנדרואיד 8 ומעלה<br></span>יש גם: <span class="alt-and"><a href="#install">🤖 אנדרואיד</a> · </span><span class="alt-ios"><a href="iphone">📱 אייפון</a> · </span><a href="#windows">🖥 מחשב Windows</a> · <a href="#devices">מה מקבלים בכל מכשיר</a></div>
     </div>
 
@@ -267,6 +284,38 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 </div>
 
 <main>
+
+<section id="videos">
+  <div class="wrap">
+    <h2>▶ איך מתקינים? רואים בסרטון</h2>
+    <p class="sub">סרטון לאנדרואיד וסרטון לאייפון, צעד אחר צעד.</p>
+    <div class="vtabs"><button type="button" data-v="android">🤖 אנדרואיד</button><button type="button" data-v="iphone">📱 אייפון</button></div>
+    <div class="vids">
+    <div class="vid" id="video-android">
+      <b>▶ סרטון: איך מתקינים באנדרואיד</b>
+      <video controls playsinline preload="none" poster="install-android.jpg" aria-label="סרטון: איך מתקינים באנדרואיד"><source src="install-android.mp4" type="video/mp4"></video>
+      <small>2 דקות. בלי קול, אפשר לעצור בכל שלב. <a href="install-android.mp4" download>להורדת הסרטון</a></small>
+      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם.<br><b>📷 אפשר גם לשלוח צילום מסך</b>, והצ'אט יסתכל עליו ויסביר מה ללחוץ. לוחצים על המצלמה ליד השאלה.</p><button type="button" data-ask="android">💬 נתקעתי, לשאול את הצ'אט</button></div>
+    </div>
+    <div class="vid" id="video-iphone">
+      <b>▶ סרטון: איך מתקינים באייפון</b>
+      <video controls playsinline preload="none" poster="install-iphone.jpg" aria-label="סרטון: איך מתקינים באייפון"><source src="install-iphone.mp4" type="video/mp4"></video>
+      <small>דקה ורבע. בלי קול, אפשר לעצור בכל שלב. <a href="install-iphone.mp4" download>להורדת הסרטון</a></small>
+      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם.<br><b>📷 אפשר גם לשלוח צילום מסך</b>, והצ'אט יסתכל עליו ויסביר מה ללחוץ. לוחצים על המצלמה ליד השאלה.</p><button type="button" data-ask="iphone">💬 נתקעתי, לשאול את הצ'אט</button></div>
+    </div>
+    </div>
+  </div>
+</section>
+<script>(function(){
+  var box=document.getElementById("videos"),tabs=box.querySelectorAll("[data-v]");
+  function pick(v){box.dataset.show=v;tabs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})}
+  function hash(){var m=/^#video-(android|iphone)$/.exec(location.hash);if(m){pick(m[1]);document.getElementById("video-"+m[1]).scrollIntoView()}}
+  tabs.forEach(function(b){b.onclick=function(){box.querySelectorAll("video").forEach(function(x){x.pause()});pick(b.dataset.v)}});
+  pick(document.documentElement.classList.contains("is-ios")?"iphone":"android");
+  addEventListener("hashchange",hash);
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#video-"]');if(a&&a.hash===location.hash)hash()});
+  hash();addEventListener("load",hash);
+})()</script>
 
 <section id="devices">
   <div class="wrap">
@@ -430,12 +479,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   <div class="wrap narrow">
     <h2>📱 התקנה באנדרואיד, צעד אחר צעד</h2>
     <p class="sub">האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
-    <div class="vid" id="video-android">
-      <b>▶ סרטון: איך מתקינים באנדרואיד</b>
-      <video controls playsinline preload="none" poster="install-android.jpg" aria-label="סרטון: איך מתקינים באנדרואיד"><source src="install-android.mp4" type="video/mp4"></video>
-      <small>2 דקות. בלי קול, אפשר לעצור בכל שלב. <a href="install-android.mp4" download>להורדת הסרטון</a></small>
-      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם.<br><b>📷 אפשר גם לשלוח צילום מסך</b>, והצ'אט יסתכל עליו ויסביר מה ללחוץ. לוחצים על המצלמה ליד השאלה.</p><button type="button" data-ask="android">💬 נתקעתי, לשאול את הצ'אט</button></div>
-    </div>
+    <p style="margin:0 0 20px"><a href="#video-android"><b>▶ לראות את זה בסרטון</b></a></p>
 
     <ol class="steps">
       <li>
@@ -554,12 +598,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
       <p>קובץ קטן שמתקינים מהאתר, בלי App Store. מאותו רגע האייפון מסנן אתרים לא ראויים בכל האפליקציות ובכל הדפדפנים, עם חיפוש בטוח (וברמה המחמירה גם יוטיוב מוגבל). נועלים אותו עם קוד "זמן מסך" כדי שלא יוכלו להסיר אותו.
         <br><span style="color:var(--muted)">אין לו שליטה מרחוק: כדי לשנות רמה מסירים ומתקינים מחדש.</span></p>
       <p style="text-align:center;margin:14px 0 4px"><a class="btn btn-main" style="background:#1F5FA8;color:#fff" href="iphone">🛡 לקובץ הסינון לאייפון</a></p>
-    <div class="vid" id="video-iphone">
-      <b>▶ סרטון: איך מתקינים באייפון</b>
-      <video controls playsinline preload="none" poster="install-iphone.jpg" aria-label="סרטון: איך מתקינים באייפון"><source src="install-iphone.mp4" type="video/mp4"></video>
-      <small>דקה ורבע. בלי קול, אפשר לעצור בכל שלב. <a href="install-iphone.mp4" download>להורדת הסרטון</a></small>
-      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם.<br><b>📷 אפשר גם לשלוח צילום מסך</b>, והצ'אט יסתכל עליו ויסביר מה ללחוץ. לוחצים על המצלמה ליד השאלה.</p><button type="button" data-ask="iphone">💬 נתקעתי, לשאול את הצ'אט</button></div>
-    </div>
+      <p style="text-align:center;margin:10px 0 0"><a href="#video-iphone"><b>▶ לראות את זה בסרטון</b></a></p>
     </div>
     <div class="parent">
       <h3>📲 Eye Guard כאייקון באייפון</h3>
