@@ -93,11 +93,17 @@ export default async function handler(req, res) {
   if (!process.env.SUPABASE_SECRET_KEY) return res.status(503).json({ error: "no_supabase_key" });
 
   try {
+    if (body.action === "custody") {
+      const q = String(body.q || "").trim().slice(0, 254);
+      if (q.length < 4) return res.status(400).json({ error: "query" });
+      return res.status(200).json({ rows: await sb("admin_custody", { p_q: q }) });
+    }
     if (body.action === "status") {
       await sb("admin_set_feedback", { p_id: Number(body.id), p_status: String(body.status).slice(0, 20) });
       return res.status(200).json({ ok: true });
     }
-    const [stats, feedback] = await Promise.all([sb("admin_stats"), sb("admin_feedback", { p_limit: 300 })]);
+    const [stats, feedback, custody] = await Promise.all([sb("admin_stats"), sb("admin_feedback", { p_limit: 300 }),
+      sb("admin_custody_count").catch(() => null)]);
     let triaged = 0;
     if (client) {
       await Promise.all(feedback.filter(x => !x.triage).slice(0, TRIAGE_PER_CALL).map(async item => {
@@ -109,7 +115,7 @@ export default async function handler(req, res) {
       }));
     }
     const waiting = feedback.filter(x => !x.triage).length;
-    return res.status(200).json({ stats, feedback, triaged, waiting });
+    return res.status(200).json({ stats, feedback, triaged, waiting, custody });
   } catch (e) {
     console.error(e);
     return res.status(502).json({ error: "server", detail: String(e.message).slice(0, 200) });

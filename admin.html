@@ -57,6 +57,11 @@
       <h2 style="margin-top:12px">📦 גרסאות</h2><div class="chips" id="versions"></div>
       <h2 style="margin-top:12px">🌐 שפות</h2><div class="chips" id="langs"></div>
       <p class="muted">הספירה אנונימית: בלי שמות ובלי פרטים. מתחילה מגרסה 3.1 (מי שעוד לא עדכן לא נספר).</p></div>
+    <div class="card"><h2>🔐 סיסמאות שמורות אצל Eye Guard</h2>
+      <p class="muted" id="cusN"></p>
+      <p class="muted">משתמש שולח בוואטסאפ את קוד הזיהוי (6 תווים) או את המייל שלו. הסיסמה מופיעה רק 24 שעות אחרי שביקש אותה באפליקציה.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cq" placeholder="קוד זיהוי או מייל" dir="ltr" style="flex:1;min-width:180px"><button id="cgo" type="button">חיפוש</button></div>
+      <div id="cres" style="margin-top:10px"></div></div>
     <div class="card"><h2>🐞 בעיות אמיתיות</h2><div id="f-bug"></div></div>
     <div class="card"><h2>💡 הצעות לשיפור</h2><div id="f-idea"></div></div>
     <div class="card"><h2>❓ אי-הבנות (כדאי לשפר הסבר)</h2><div id="f-confusion"></div></div>
@@ -89,6 +94,7 @@ function render(d) {
     [s.installs, "התקנות (סה\"כ)"], [s.active_7d, "פעילים השבוע"], [s.active_30d, "פעילים החודש"],
     [s.new_7d, "חדשים השבוע"], [s.children, "טלפונים של ילדים מחוברים"], [s.feedback_new, "דיווחים חדשים"],
   ].map(([n, t]) => `<div class="num"><b>${n ?? 0}</b><span>${t}</span></div>`).join("");
+  $("cusN").textContent = d.custody ? `שמורות: ${d.custody.total} · מבקשים עכשיו: ${d.custody.waiting}` : "";
   chips("purpose", s.by_purpose, PURPOSE); chips("versions", s.by_version); chips("langs", s.by_lang);
   const days = s.per_day || [], max = Math.max(1, ...days.map(x => x.n));
   $("bars").innerHTML = days.map(x => `<div title="${esc(x.day)}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%"></div>`).join("");
@@ -145,6 +151,21 @@ document.addEventListener("click", async e => {
   catch (err) { b.disabled = false; if (card) card.style.opacity = ""; alert("לא נשמר: " + (err.message || err)); }
 });
 $("go").onclick = () => { pw = $("pw").value; load(); };
+$("cgo").onclick = async () => {
+  const q = $("cq").value.trim(); if (q.length < 4) return;
+  $("cres").textContent = "מחפש…";
+  try {
+    const { rows } = await call({ action: "custody", q });
+    const when = t => t ? new Date(t).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : "";
+    $("cres").innerHTML = rows.length ? rows.map(r => `<div class="fb">
+      <div><b dir="ltr">${esc(r.code)}</b> · <span dir="ltr">${esc(r.email || "")}</span>${r.name ? " · " + esc(r.name) : ""}</div>
+      <div class="meta">נשמר: ${when(r.created_at)}</div>
+      ${!r.requested_at ? '<div class="fix">⛔ המשתמש עוד לא ביקש את הסיסמה באפליקציה. תבקש ממנו ללחוץ שם "🔓 לבקש את הסיסמה", ואחרי 24 שעות היא תופיע כאן.</div>'
+        : r.pin ? `<div class="fix">🔑 הסיסמה: <b dir="ltr" style="font-size:22px;letter-spacing:2px">${esc(r.pin)}</b><br><span class="muted">ביקש ב-${when(r.requested_at)}</span></div>`
+        : `<div class="fix">⏳ ביקש ב-${when(r.requested_at)}. הסיסמה תופיע כאן החל מ-${when(r.opens_at)}.</div>`}
+    </div>`).join("") : '<div class="muted">לא נמצא. בודקים שהקוד או המייל הוקלדו נכון.</div>';
+  } catch (e) { $("cres").textContent = "משהו השתבש (" + e.message + "). אולי עוד לא הורץ ה-SQL של 3.5?"; }
+};
 $("pw").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
 $("out").onclick = () => { sessionStorage.removeItem("eg_admin"); location.reload(); };
 if (pw) load();
