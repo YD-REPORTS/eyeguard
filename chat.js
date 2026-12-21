@@ -145,5 +145,22 @@
   }
 
   window.EGChat = { open: () => { if (!box) build(); open(); } };
+
+  // "נתקעתי" ליד סרטוני ההתקנה: עוצר את הסרטון, ומתחיל שאלה עם השלב שבו עצרו.
+  // הזמנים (בשניות) שבהם מתחיל כל שלב. אם מפיקים סרטון חדש עם זמנים אחרים, מעדכנים כאן.
+  const STEPS = { android: ["באנדרואיד", [4, 15, 29.5, 37, 63.5, 83, 91.5, 98], 111.5], iphone: ["באייפון", [4, 15.5, 45], 69] };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-ask]"); if (!b) return;
+    const v = b.closest(".vid").querySelector("video"), [name, at, end] = STEPS[b.dataset.ask];
+    v.pause();
+    if (document.fullscreenElement) document.exitFullscreen();
+    const t = v.currentTime, n = t < end ? at.filter(x => t >= x).length : 0;
+    window.EGChat.open();
+    if (!input.value.trim()) {
+      input.value = `נתקעתי בהתקנה ${name}` + (n ? `, בשלב ${n} בסרטון` : "") + ". מה שקורה אצלי: ";
+      input.dispatchEvent(new Event("input"));
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
