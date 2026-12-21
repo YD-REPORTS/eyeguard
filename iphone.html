@@ -34,7 +34,7 @@
 /* סרטוני התקנה */
 .vid{scroll-margin-top:74px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 28px;text-align:center}
 .vid video{width:min(300px,82vw);aspect-ratio:9/16;border-radius:22px;background:#0e3a6e;box-shadow:0 12px 32px rgba(15,40,80,.28)}
-.vid b{font-size:1.15rem}
+.vid>b{font-size:1.15rem}
 .vid .stuck{width:min(360px,100%);background:var(--card,#fff);border:1px solid var(--line,#dce4ef);border-radius:16px;padding:12px 14px;margin-top:4px}
 .vid .stuck p{margin:0 0 10px}
 .vid .stuck button{width:100%;margin:0;border:0;border-radius:12px;padding:12px;background:#1f5fa8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
@@ -51,7 +51,7 @@
       <b>▶ סרטון: איך מתקינים באייפון</b>
       <video controls playsinline preload="none" poster="install-iphone.jpg" aria-label="סרטון: איך מתקינים באייפון"><source src="install-iphone.mp4" type="video/mp4"></video>
       <small>דקה ורבע. בלי קול, אפשר לעצור בכל שלב. <a href="install-iphone.mp4" download>להורדת הסרטון</a></small>
-      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם. אפשר גם לצרף צילום מסך.</p><button type="button" data-ask="iphone">💬 נתקעתי, לשאול את הצ'אט</button></div>
+      <div class="stuck"><p><b>נתקעתם? 🤝</b><br>אפשר לעצור את הסרטון בכל רגע ולשאול את הצ'אט איך להתקדם.<br><b>📷 אפשר גם לשלוח צילום מסך</b>, והצ'אט יסתכל עליו ויסביר מה ללחוץ. לוחצים על המצלמה ליד השאלה.</p><button type="button" data-ask="iphone">💬 נתקעתי, לשאול את הצ'אט</button></div>
     </div>
 
   <div class="card">
