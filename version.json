@@ -1,11 +1,11 @@
 {
-  "code": 29,
-  "name": "3.5",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.5.apk",
+  "code": 30,
+  "name": "3.6",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.6.apk",
   "notes": {
-    "he": "חדש: אין לך מישהו שישמור את הסיסמה? Eye Guard יכולה לשמור אותה בשבילך, ולמסור אותה רק 24 שעות אחרי שביקשת. וגם: הסבר על סינון חינם מחברת הסלולר.",
-    "en": "New: no one to keep the password for you? Eye Guard can keep it, and hands it over only 24 hours after you ask. Also: how to get free filtering from your mobile carrier.",
-    "ru": "Новое: некому хранить пароль? Eye Guard может хранить его за вас и выдаст только через 24 часа после запроса. А также: как получить бесплатный фильтр от мобильного оператора.",
-    "ar": "جديد: لا يوجد من يحفظ كلمة المرور؟ يمكن لـ Eye Guard حفظها لك، وتسليمها فقط بعد 24 ساعة من الطلب. وأيضًا: كيفية الحصول على تصفية مجانية من شركة الاتصالات."
+    "he": "חדש: נחסם משהו שצריך? אפשר להוריד רמה לבד לרבע שעה, חצי שעה או שעה, בלי סיסמה, והיא חוזרת לבד. בטלפון של ילד רק ההורה מוריד. אם מישהו אחר שומר לך את הסיסמה, הוא יכול להדליק את זה בהגדרות.",
+    "en": "New: something you need is blocked? Lower the level yourself for 15, 30 or 60 minutes, without a password, and it returns by itself. On a child's phone only the parent can. If someone else keeps your password, they can turn this on in the settings.",
+    "ru": "Новое: заблокировано что-то нужное? Понизьте уровень сами на 15, 30 или 60 минут без пароля, и он вернётся сам. На телефоне ребёнка это может только родитель. Если ваш пароль хранит другой человек, он может включить это в настройках.",
+    "ar": "جديد: حُظر شيء تحتاجه؟ اخفض المستوى بنفسك لمدة 15 أو 30 أو 60 دقيقة بدون كلمة مرور، ويعود تلقائيًا. في هاتف الطفل يمكن ذلك للوالد فقط. إذا كان شخص آخر يحتفظ بكلمة مرورك، يمكنه تفعيل ذلك في الإعدادات."
   }
 }
