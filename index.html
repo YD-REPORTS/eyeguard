@@ -190,6 +190,11 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#17202c;color:#fff;padding:11px 20px;border-radius:12px;
   transition:transform .25s;z-index:20;font-size:.95rem}
 .toast.show{transform:translateX(-50%) translateY(0)}
+
+/* סרטוני התקנה */
+.vid{scroll-margin-top:74px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 28px;text-align:center}
+.vid video{width:min(300px,82vw);aspect-ratio:9/16;border-radius:22px;background:#0e3a6e;box-shadow:0 12px 32px rgba(15,40,80,.28)}
+.vid b{font-size:1.15rem}.vid small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -228,6 +233,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
           שתף עם חבר
         </button>
       </div>
+      <div class="meta"><a class="cta-and" href="#video-android"><b>▶ לראות בסרטון איך מתקינים</b><br></a><a class="cta-ios" href="iphone#video-iphone"><b>▶ לראות בסרטון איך מתקינים</b><br></a></div>
       <div class="meta"><span class="m-and">גרסה <bdi>3.6</bdi> · <bdi dir="ltr">0.8 MB</bdi> · אנדרואיד 8 ומעלה<br></span>יש גם: <span class="alt-and"><a href="#install">🤖 אנדרואיד</a> · </span><span class="alt-ios"><a href="iphone">📱 אייפון</a> · </span><a href="#windows">🖥 מחשב Windows</a> · <a href="#devices">מה מקבלים בכל מכשיר</a></div>
     </div>
 
@@ -420,6 +426,11 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
   <div class="wrap narrow">
     <h2>📱 התקנה באנדרואיד, צעד אחר צעד</h2>
     <p class="sub">האפליקציה לא נמצאת בחנות Google Play, ולכן הטלפון יציג בדרך כמה אזהרות. זה רגיל, וכאן מוסבר בדיוק מה ללחוץ.</p>
+    <div class="vid" id="video-android">
+      <b>▶ סרטון: איך מתקינים באנדרואיד</b>
+      <video controls playsinline preload="none" poster="install-android.jpg" aria-label="סרטון: איך מתקינים באנדרואיד"><source src="install-android.mp4" type="video/mp4"></video>
+      <small>2 דקות. בלי קול, אפשר לעצור בכל שלב. <a href="install-android.mp4" download>להורדת הסרטון</a></small>
+    </div>
 
     <ol class="steps">
       <li>
@@ -464,7 +475,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 
       <li>
         <h3>מפעילים את שומר הנגישות</h3>
-        לוחצים <span class="k">הפעל שומר נגישות</span>, בוחרים <b class="en">Eye Guard</b> ומדליקים.
+        לוחצים <span class="k">הדלק את השומר</span>, בוחרים <b class="en">Eye Guard</b> ומדליקים.
         <div class="note"><b>המתג אפור, או שכתוב "הגדרה מוגבלת"?</b> זו נעילה של אנדרואיד לאפליקציות שלא באו מהחנות:
           <ol>
             <li>מנסים פעם אחת להדליק, ונותנים לזה להיחסם.</li>
@@ -477,7 +488,7 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
 
       <li>
         <h3>מפעילים מנהל מכשיר</h3>
-        לוחצים <span class="k">הפעל מנהל מכשיר</span> ← <span class="k">הפעל</span>. ככה אי אפשר למחוק את האפליקציה בלי סיסמה.
+        לוחצים <span class="k">הדלק הגנה מפני מחיקה</span> ← <span class="k">הפעל</span>. ככה אי אפשר למחוק את האפליקציה בלי סיסמה.
       </li>
 
       <li>
@@ -538,6 +549,11 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:22px 0 36px}
       <p>קובץ קטן שמתקינים מהאתר, בלי App Store. מאותו רגע האייפון מסנן אתרים לא ראויים בכל האפליקציות ובכל הדפדפנים, עם חיפוש בטוח (וברמה המחמירה גם יוטיוב מוגבל). נועלים אותו עם קוד "זמן מסך" כדי שלא יוכלו להסיר אותו.
         <br><span style="color:var(--muted)">אין לו שליטה מרחוק: כדי לשנות רמה מסירים ומתקינים מחדש.</span></p>
       <p style="text-align:center;margin:14px 0 4px"><a class="btn btn-main" style="background:#1F5FA8;color:#fff" href="iphone">🛡 לקובץ הסינון לאייפון</a></p>
+    <div class="vid" id="video-iphone">
+      <b>▶ סרטון: איך מתקינים באייפון</b>
+      <video controls playsinline preload="none" poster="install-iphone.jpg" aria-label="סרטון: איך מתקינים באייפון"><source src="install-iphone.mp4" type="video/mp4"></video>
+      <small>דקה ורבע. בלי קול, אפשר לעצור בכל שלב. <a href="install-iphone.mp4" download>להורדת הסרטון</a></small>
+    </div>
     </div>
     <div class="parent">
       <h3>📲 Eye Guard כאייקון באייפון</h3>

@@ -30,6 +30,11 @@
   ol{padding-inline-start:22px;margin:0}
   ol li{margin:8px 0}
   #done,#lock{display:none}
+
+/* סרטוני התקנה */
+.vid{scroll-margin-top:74px;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 28px;text-align:center}
+.vid video{width:min(300px,82vw);aspect-ratio:9/16;border-radius:22px;background:#0e3a6e;box-shadow:0 12px 32px rgba(15,40,80,.28)}
+.vid b{font-size:1.15rem}.vid small{color:inherit}
 </style>
 </head>
 <body>
@@ -37,6 +42,12 @@
 <main>
   <h1>סינון אתרים לאייפון</h1>
   <p class="muted">קובץ הגדרות קטן שמתקינים באייפון. מאותו רגע האייפון משתמש בשרת סינון, ואתרים לא ראויים נחסמים בכל האפליקציות ובכל הדפדפנים. כדי שבעל האייפון לא יוכל להסיר אותו, נועלים אותו בעזרת "זמן מסך" (שלב 3).</p>
+
+    <div class="vid" id="video-iphone">
+      <b>▶ סרטון: איך מתקינים באייפון</b>
+      <video controls playsinline preload="none" poster="install-iphone.jpg" aria-label="סרטון: איך מתקינים באייפון"><source src="install-iphone.mp4" type="video/mp4"></video>
+      <small>דקה ורבע. בלי קול, אפשר לעצור בכל שלב. <a href="install-iphone.mp4" download>להורדת הסרטון</a></small>
+    </div>
 
   <div class="card">
     <h2>1. בוחרים ומורידים</h2>
