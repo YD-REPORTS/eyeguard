@@ -1,11 +1,11 @@
 {
-  "code": 31,
-  "name": "3.7",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.7.apk",
+  "code": 32,
+  "name": "3.8",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.8.apk",
   "notes": {
-    "he": "שיפור במסך הסיסמה: בהתקנה חדשה הסיסמה נשמרת אצל Eye Guard, או שנועלים לתקופה בלי סיסמה. גם במצב \"כולם\" (הטלפון שלי והילדים) אפשר עכשיו לנעול לתקופה.",
-    "en": "Password screen update: on a new install the password is kept by Eye Guard, or you lock for a period without a password. \"Everyone\" mode (my phone and the kids) can now also lock for a period.",
-    "ru": "Обновлён экран пароля: при новой установке пароль хранит Eye Guard, или можно заблокировать на срок без пароля. В режиме «Все» (мой телефон и дети) теперь тоже можно заблокировать на срок.",
-    "ar": "تحديث شاشة كلمة المرور: عند تثبيت جديد تحتفظ Eye Guard بكلمة المرور، أو تقفل لفترة بدون كلمة مرور. في وضع \"الجميع\" (هاتفي والأطفال) يمكن الآن أيضًا القفل لفترة."
+    "he": "מי שהסיסמה שלו שמורה אצל Eye Guard מבקש אותה עכשיו בצ'אט באתר, ומקבל אותה שם 24 שעות אחרי הבקשה. כשעוברות 24 השעות האפליקציה שולחת התראה.",
+    "en": "If Eye Guard keeps your password, you now ask for it in the website chat and get it there 24 hours later. The app notifies you when the 24 hours have passed.",
+    "ru": "Если пароль хранит Eye Guard, теперь его запрашивают в чате на сайте и получают там через 24 часа. Когда они пройдут, приложение пришлёт уведомление.",
+    "ar": "إذا كانت Eye Guard تحتفظ بكلمة مرورك، تطلبها الآن في دردشة الموقع وتحصل عليها هناك بعد 24 ساعة. يرسل التطبيق إشعارًا عند انتهائها."
   }
 }

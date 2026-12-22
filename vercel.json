@@ -22,7 +22,7 @@
           "value": ".*Android.*"
         }
       ],
-      "destination": "/EyeGuard-3.7.apk",
+      "destination": "/EyeGuard-3.8.apk",
       "permanent": false
     },
     {
