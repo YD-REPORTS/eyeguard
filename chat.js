@@ -25,7 +25,16 @@
   #egc-in{flex:1;resize:none;border:1px solid #c5d0dc;border-radius:12px;padding:9px 10px;font:inherit;font-size:16px;max-height:110px;min-height:42px;width:auto}
   #egc-form button{border:0;border-radius:12px;background:#1f5fa8;color:#fff;font-size:18px;width:44px;height:42px;cursor:pointer;flex:none;margin:0;padding:0}
   #egc-form button.egc-pic{background:#e8f0fa;color:#1f5fa8}
-  #egc-form button:disabled{opacity:.5}`;
+  #egc-form button:disabled{opacity:.5}
+  .egc-pw{background:#fff;border:2px solid #1f5fa8;border-radius:14px;padding:12px;margin:8px 0;font-size:15px}
+  .egc-pw b{display:block;margin-bottom:6px}
+  .egc-pw label{display:block;font-size:13px;color:#5d6b7a;margin-top:8px}
+  .egc-pw input{display:block;width:100%;box-sizing:border-box;margin-top:3px;border:1px solid #c5d0dc;border-radius:10px;padding:9px 10px;font:inherit;font-size:16px;direction:ltr;text-align:left}
+  .egc-pw button{display:block;width:100%;margin:8px 0 0;border:0;border-radius:10px;padding:11px;background:#1f5fa8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .egc-pw button.egc-2{background:#e8f0fa;color:#1f5fa8}
+  .egc-pw button:disabled{opacity:.5}
+  .egc-pw .egc-out{margin-top:10px;white-space:pre-wrap}
+  .egc-pw .egc-pin{font:700 28px/1.2 ui-monospace,Consolas,monospace;letter-spacing:4px;text-align:center;direction:ltr;background:#eef7ee;border:1px dashed #2e7d32;border-radius:10px;padding:10px;margin:8px 0}`;
 
   let msgs = [];
   try { msgs = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { msgs = []; }
@@ -37,7 +46,7 @@
     .replace(/(https?:\/\/[^\s<)]+[^\s<).,!?:;"'])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 
   function save() {
-    try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30).map(m => ({ role: m.role, text: m.text })))); } catch (e) {}
+    try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30).map(m => ({ role: m.role, text: m.text, hidden: m.hidden || undefined })))); } catch (e) {}
   }
 
   function bubble(role, text, imgUrl) {
@@ -88,7 +97,7 @@
     n.textContent = "בוט אוטומטי שעונה רק על Eye Guard. לא לשלוח סיסמאות או קודים.";
     log.appendChild(n);
     bubble("assistant", "שלום! 👋 אני הבוט של Eye Guard. אפשר לשאול אותי על התקנה, אייפון, הגבלות זמן, חיבור ילדים ועוד. אפשר גם לצרף צילום מסך 📷");
-    msgs.forEach(m => bubble(m.role, m.text));
+    msgs.forEach(m => { if (!m.hidden) bubble(m.role, m.text); });
   }
 
   function attach(f) {
@@ -121,11 +130,11 @@
     const body = { messages: msgs.map((m, i) => (i === msgs.length - 1 && img)
       ? { role: m.role, text, image: { media_type: img.media_type, data: img.data } }
       : { role: m.role, text: m.text }) };
-    let reply;
+    let reply, showBox = false;
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.reply) reply = j.reply;
+      if (r.ok && j.reply) { reply = j.reply; showBox = !!j.password; }
       else if (j.error === "not_configured") reply = "הצ'אט עוד לא הופעל. בינתיים אפשר לכתוב לנו בוואטסאפ: " + WA;
       else if (r.status === 429) reply = "יש הרבה שאלות כרגע. נסו שוב בעוד כמה דקות, או כתבו לנו בוואטסאפ: " + WA;
       else reply = "משהו השתבש. נסו שוב, או כתבו לנו בוואטסאפ: " + WA;
@@ -135,6 +144,108 @@
     wait.remove();
     msgs.push({ role: "assistant", text: reply }); bubble("assistant", reply); save();
     busy = false; sendBtn.disabled = false;
+    if (showBox) pwBox();
+  }
+
+  // ---------- "Eye Guard תשמור את הסיסמה": the password box ----------
+  // The password comes from /api/custody (24 hours after asking, checked on the server), never from the bot.
+  const PWK = "eg_pw_code";
+  function note(text) { msgs.push({ role: "assistant", text: "[תיבת הסיסמה: " + text + "]", hidden: true }); save(); }
+  const when = iso => new Date(iso).toLocaleString("he-IL", { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  function pwBox(code) {
+    const old = log.querySelector(".egc-pw"); if (old) old.remove();
+    const d = document.createElement("div"); d.className = "egc-pw";
+    d.innerHTML = `<b>🔐 הסיסמה ששמורה אצל Eye Guard</b>
+      <label>קוד הזיהוי (6 תווים, מופיע באפליקציה ליד "🔒 נעול")<input class="egc-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <label>המייל שהקלדתם כששמרתם את הסיסמה<input class="egc-mail" type="email" autocomplete="email"></label>
+      <button type="button" class="egc-go">המשך</button>
+      <div class="egc-out"></div>`;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+    const ci = d.querySelector(".egc-code"), mi = d.querySelector(".egc-mail"), out = d.querySelector(".egc-out");
+    ci.value = code || sessionStorage.getItem(PWK) || "";
+    (ci.value ? mi : ci).focus();
+    const go = d.querySelector(".egc-go");
+
+    async function call(action) {
+      const c = ci.value.trim().toUpperCase(), m = mi.value.trim();
+      if (!/^[A-Z0-9]{6}$/.test(c)) { out.textContent = "קוד הזיהוי הוא 6 אותיות ומספרים באנגלית. הוא מופיע באפליקציה, במסך הראשי ליד \"🔒 נעול\"."; return; }
+      if (!m.includes("@")) { out.textContent = "צריך להקליד את המייל שהקלדתם כששמרתם את הסיסמה."; return; }
+      sessionStorage.setItem(PWK, c);
+      d.querySelectorAll("button").forEach(b => b.disabled = true);
+      out.textContent = "…";
+      let j = {};
+      try {
+        const r = await fetch("/api/custody", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: c, email: m, action }) });
+        j = await r.json().catch(() => ({}));
+        if (r.status === 429) j = { error: "rate" };
+      } catch (e) { j = { error: "net" }; }
+      d.querySelectorAll("button").forEach(b => b.disabled = false);
+      show(j, action);
+    }
+    function buttons(list) {
+      list.forEach(([label, action, second]) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+        if (second) b.className = "egc-2";
+        b.onclick = () => call(action); out.appendChild(b);
+      });
+    }
+    function show(j, action) {
+      out.innerHTML = ""; go.style.display = "none";
+      const say = s => { const p = document.createElement("div"); p.textContent = s; out.appendChild(p); };
+      if (j.error) {
+        go.style.display = "";
+        say({ not_found: "לא מצאנו קוד זיהוי ומייל כאלה. בדקו שהקוד והמייל נכונים, או כתבו לנו בוואטסאפ: 055-7767232.",
+              locked: "יותר מדי ניסיונות. נסו שוב בעוד שעה.",
+              rate: "יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.",
+              net: "אין חיבור לאינטרנט כרגע. נסו שוב.",
+              not_ready: j.opens_at ? "עוד לא עברו 24 שעות. הסיסמה תיפתח כאן ב" + when(j.opens_at) + "." : "עוד לא ביקשתם את הסיסמה." }[j.error]
+            || "משהו השתבש. נסו שוב, או כתבו לנו בוואטסאפ: 055-7767232.");
+        return;
+      }
+      if (j.pin) {
+        say("זו הסיסמה שלך:");
+        const p = document.createElement("div"); p.className = "egc-pin"; p.textContent = j.pin; out.appendChild(p);
+        say("איך משתמשים בה, שלב אחרי שלב:\n1. פותחים את Eye Guard.\n2. במסך הראשי, למטה, מקישים את הסיסמה ולוחצים \"פתח ל-10 דקות\".\n3. עכשיו אפשר לעשות מה שרוצים: להוריד רמה, לבטל הגבלה, או ללחוץ \"שחרר את ההגנה לגמרי\" כדי לכבות הכול.\n4. למחיקת האפליקציה: אחרי \"שחרר את ההגנה לגמרי\", לוחצים לחיצה ארוכה על האייקון של Eye Guard ובוחרים \"הסרה\".\n\nכדאי לשמור את הסיסמה עד שמסיימים. אם משהו לא ברור, אפשר לשאול אותי כאן.");
+        note("הסיסמה נמסרה למשתמש בתיבה, יחד עם השלבים: לפתוח את Eye Guard, להקיש את הסיסמה ולפתוח ל-10 דקות, ואז להוריד רמה או ללחוץ \"שחרר את ההגנה לגמרי\", ולמחיקה לחיצה ארוכה על האייקון.");
+        return;
+      }
+      if (action === "cancel") {
+        say("✋ הבקשה בוטלה, וההגנה ממשיכה. כל הכבוד! אם תצטרכו שוב, אפשר לבקש כאן.");
+        note("המשתמש התחרט וביטל את הבקשה לסיסמה. ההגנה ממשיכה."); return;
+      }
+      if (!j.requested_at) {
+        say("עוד לא ביקשתם את הסיסמה.\nהסיסמה תימסר כאן 24 שעות אחרי הבקשה. עד אז ההגנה ממשיכה לפעול, ואפשר להתחרט בכל רגע.");
+        buttons([["🔓 לבקש את הסיסמה", "request"]]); return;
+      }
+      if (!j.ready) {
+        say((action === "request" ? "✅ הבקשה נרשמה.\n" : "⏳ כבר ביקשתם את הסיסמה.\n") +
+            "היא תיפתח כאן ב" + when(j.opens_at) + ". כשהזמן יגיע, האפליקציה תשלח לכם התראה.\nעד אז ההגנה ממשיכה, ואפשר להתחרט.");
+        if (action === "request") note("הבקשה לסיסמה נרשמה. היא תיפתח ב" + when(j.opens_at) + ".");
+        buttons([["✋ התחרטתי, להישאר מוגן", "cancel", true]]); return;
+      }
+      say("✅ עברו 24 שעות מהבקשה.\nאתם בטוחים שאתם רוצים את הסיסמה?");
+      buttons([["כן, אני בטוח", "reveal"], ["✋ לא, להישאר מוגן", "cancel", true]]);
+    }
+    go.onclick = () => call("status");
+    mi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); call("status"); } });
+  }
+
+  // From the app: .../#pw=CODE&s=new (ask, the bot talks first) or &s=wait / &s=ready (straight to the box)
+  function fromApp() {
+    const h = new URLSearchParams(location.hash.slice(1)), code = (h.get("pw") || "").toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(code)) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    sessionStorage.setItem(PWK, code);
+    window.EGChat.open();
+    if (h.get("s") === "new") {
+      input.value = "אני רוצה לקבל את הסיסמה ששמורה אצל Eye Guard.";
+      send();
+    } else {
+      const t = h.get("s") === "ready" ? "עברו 24 שעות מהבקשה שלך. כדי לקבל את הסיסמה, מקלידים כאן את המייל:" : "כאן אפשר לראות את מצב הבקשה לסיסמה:";
+      msgs.push({ role: "assistant", text: t }); bubble("assistant", t); save();
+      pwBox(code);
+    }
   }
 
   function open() {
@@ -162,5 +273,7 @@
       input.setSelectionRange(input.value.length, input.value.length);
     }
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  function start() { build(); fromApp(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.addEventListener("hashchange", fromApp);
 })();

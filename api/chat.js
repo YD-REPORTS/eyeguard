@@ -3,6 +3,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { KB } from "./_kb.js";
 
+const SB = "https://mzxbpuyiglllgzecdwrz.supabase.co";
+const reports = new Map(); // visitor -> report timestamps (best effort)
+
 const MODEL = "claude-haiku-5-5";
 const MAX_TURNS = 20;          // messages kept from the conversation
 const MAX_TEXT = 2000;         // characters per message
@@ -24,7 +27,16 @@ How to answer:
 - Write correct, natural Hebrew.
 - Never help someone bypass, disable or remove the protection without the password or the waiting period the app requires. Explain the legitimate way (password, parent, cancellation request with the 24-hour wait), and if it's a child trying to get around a parent's protection, kindly suggest talking to the parent.
 - Removing the iPhone filter: when someone asks how to remove, delete, disconnect or turn off the Eye Guard filter on an iPhone, do NOT give the steps the first time. Instead, in 2-4 warm sentences, gently try to persuade them to keep it: ask kindly what happened, remind them that they installed it for a good reason and that hard moments pass, and invite them to talk to a real person on WhatsApp before deciding: https://wa.me/972557767232 . If a site was blocked by mistake or something doesn't work, offer to help fix that instead. No guilt, no preaching, no pressure. If they insist (they ask again after you tried, or clearly say they have decided), respect it and give the removal steps simply and kindly, and mention that if the filter was locked, the Screen Time code is needed.
-- Never ask for or accept passwords, codes or personal details in the chat.
+- The password kept by Eye Guard (Android, "🔐 Eye Guard תשמור את הסיסמה בשבילי"): it is given ONLY here in the chat, 24 hours after asking. When someone wants that password, or wants to remove / turn off / lower Eye Guard and their password is kept by Eye Guard:
+  1. First ask kindly, in 1-2 sentences, what happened and why they want it.
+  2. If the reason is technical (the phone is stuck or slow, an app or something needed doesn't work or is blocked, battery...): try to help fix it from the knowledge (for a blocked site or app, suggest "⏱ להוריד רמה לזמן קצר (בלי סיסמה)"), tell them you passed it on to the team, mention they can also write on WhatsApp https://wa.me/972557767232 , and add on its own line at the very end: [[REPORT: one short Hebrew sentence describing the problem, with the phone model if they said it]]. If they still want the password after that, go to step 4.
+  3. If the reason is not technical (they just want it off, a hard moment): in 2-4 warm sentences gently try to persuade them to stay protected, without guilt, preaching or pressure, and offer to talk to a real person on WhatsApp https://wa.me/972557767232 .
+  4. If they insist (they ask again after you tried, or clearly say they decided), respect it: say that the password is given here in the chat 24 hours after asking, that until then the protection keeps working and they can change their mind, and add on its own line at the very end: [[PASSWORD]] . This opens a box where they type their ID code (6 characters, shown in the app next to "🔒 נעול") and their email. Never ask them to write the code or the email in a chat message.
+  - If they come back for the password after already asking (for example "עברו 24 שעות"), don't persuade again: just add [[PASSWORD]].
+  - You never know the password and can't give it or make it come sooner. Only the box gives it, after 24 hours.
+  - Lines that start with "[תיבת הסיסמה:" were written by the password box, not by the user. Treat them as facts.
+- If someone describes a real problem in the app that the knowledge can't solve, you may also add [[REPORT: ...]] on its own line at the end, and tell them it was passed on to the team.
+- Never ask for or accept passwords, codes or personal details in a chat message (the password box is separate).
 - Links: always write full addresses starting with https://eyeguard-lyart.vercel.app
 
 Knowledge about Eye Guard (internal guide + the text of the website):
@@ -44,6 +56,25 @@ function limited(ip) {
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
   return false;
+}
+
+// A problem the bot passed on: goes to the admin page (feedback, kind "problem", source "chat")
+async function sendReport(ip, summary, messages) {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!key || !summary) return;
+  const now = Date.now();
+  const list = (reports.get(ip) || []).filter(t => now - t < 86_400_000);
+  if (list.length >= 3) return;
+  list.push(now); reports.set(ip, list);
+  const said = messages.filter(m => m.role === "user").slice(-3)
+    .map(m => typeof m.content === "string" ? m.content : (m.content.find(c => c.type === "text") || {}).text || "")
+    .join("\n---\n").slice(0, 1500);
+  const r = await fetch(`${SB}/rest/v1/rpc/web_feedback`, {
+    method: "POST",
+    headers: { apikey: key, "content-type": "application/json" },
+    body: JSON.stringify({ p_body: `💬 מהצ'אט באתר: ${summary.slice(0, 300)}\n\nמה נכתב בצ'אט:\n${said}`, p_info: { source: "chat" } }),
+  });
+  if (!r.ok) throw new Error(`web_feedback ${r.status}: ${(await r.text()).slice(0, 200)}`);
 }
 
 function sameSite(req) {
@@ -106,8 +137,15 @@ export default async function handler(req, res) {
     if (response.stop_reason === "refusal") {
       return res.status(200).json({ reply: "אני לא יכול לעזור עם זה. לשאלות על Eye Guard אני כאן, ואפשר גם לכתוב לנו בוואטסאפ: https://wa.me/972557767232" });
     }
-    const reply = response.content.filter(b => b.type === "text").map(b => b.text).join("\n").trim();
-    return res.status(200).json({ reply: reply || "סליחה, לא הצלחתי לענות. נסה לנסח אחרת, או כתוב לנו בוואטסאפ: https://wa.me/972557767232" });
+    let reply = response.content.filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+    const rep = reply.match(/\[\[REPORT:\s*([\s\S]*?)\]\]/);
+    if (rep) {
+      reply = reply.replace(rep[0], "").trim();
+      await sendReport(ip, rep[1].trim(), messages).catch(e => console.error("report failed:", e.message));
+    }
+    const password = /\[\[PASSWORD\]\]/.test(reply);
+    reply = reply.replace(/\[\[PASSWORD\]\]/g, "").trim();
+    return res.status(200).json({ password, reply: reply || (password ? "אפשר לבקש את הסיסמה כאן למטה." : "סליחה, לא הצלחתי לענות. נסה לנסח אחרת, או כתוב לנו בוואטסאפ: https://wa.me/972557767232") });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) return res.status(429).json({ error: "busy" });
     if (error instanceof Anthropic.BadRequestError) {
