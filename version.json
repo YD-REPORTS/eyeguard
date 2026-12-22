@@ -1,11 +1,11 @@
 {
-  "code": 30,
-  "name": "3.6",
-  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.6.apk",
+  "code": 31,
+  "name": "3.7",
+  "url": "https://eyeguard-lyart.vercel.app/EyeGuard-3.7.apk",
   "notes": {
-    "he": "חדש: נחסם משהו שצריך? אפשר להוריד רמה לבד לרבע שעה, חצי שעה או שעה, בלי סיסמה, והיא חוזרת לבד. בטלפון של ילד רק ההורה מוריד. אם מישהו אחר שומר לך את הסיסמה, הוא יכול להדליק את זה בהגדרות.",
-    "en": "New: something you need is blocked? Lower the level yourself for 15, 30 or 60 minutes, without a password, and it returns by itself. On a child's phone only the parent can. If someone else keeps your password, they can turn this on in the settings.",
-    "ru": "Новое: заблокировано что-то нужное? Понизьте уровень сами на 15, 30 или 60 минут без пароля, и он вернётся сам. На телефоне ребёнка это может только родитель. Если ваш пароль хранит другой человек, он может включить это в настройках.",
-    "ar": "جديد: حُظر شيء تحتاجه؟ اخفض المستوى بنفسك لمدة 15 أو 30 أو 60 دقيقة بدون كلمة مرور، ويعود تلقائيًا. في هاتف الطفل يمكن ذلك للوالد فقط. إذا كان شخص آخر يحتفظ بكلمة مرورك، يمكنه تفعيل ذلك في الإعدادات."
+    "he": "שיפור במסך הסיסמה: בהתקנה חדשה הסיסמה נשמרת אצל Eye Guard, או שנועלים לתקופה בלי סיסמה. גם במצב \"כולם\" (הטלפון שלי והילדים) אפשר עכשיו לנעול לתקופה.",
+    "en": "Password screen update: on a new install the password is kept by Eye Guard, or you lock for a period without a password. \"Everyone\" mode (my phone and the kids) can now also lock for a period.",
+    "ru": "Обновлён экран пароля: при новой установке пароль хранит Eye Guard, или можно заблокировать на срок без пароля. В режиме «Все» (мой телефон и дети) теперь тоже можно заблокировать на срок.",
+    "ar": "تحديث شاشة كلمة المرور: عند تثبيت جديد تحتفظ Eye Guard بكلمة المرور، أو تقفل لفترة بدون كلمة مرور. في وضع \"الجميع\" (هاتفي والأطفال) يمكن الآن أيضًا القفل لفترة."
   }
 }
